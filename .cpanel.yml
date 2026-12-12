@@ -1,0 +1,9 @@
+---
+# cPanel "Git Version Control" deployment.
+# Copies the website (the public/ folder) into public_html.
+# Files that only exist on the server (.well-known, assets/, cgi-bin, the
+# Google verification files) are left alone, because nothing is deleted.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/rsync -a --exclude='.git' public/ $DEPLOYPATH

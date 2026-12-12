@@ -1,0 +1,547 @@
+"""Builds the Miele Satellite Antenna pages into ../public ."""
+import json, os, html
+HERE = os.path.dirname(os.path.abspath(__file__))
+from datetime import date
+from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, region_summary, RATING_TEXT
+
+OUT = os.path.join(HERE, "..", "public")
+DOMAIN = "https://www.mielesatelliteantenna.com"
+TODAY = date.today().isoformat()
+VER = "2"
+PHONE = "905-684-1900"
+TEL = "tel:+19056841900"
+EMAIL = "info@mielesatelliteantenna.com"
+FACEBOOK = "https://www.facebook.com/Miele-Satellite-Antenna-439481069583224/"
+X_URL = "https://x.com/MieleSatellites"
+GOOGLE_REVIEWS = "https://www.google.com/maps/search/?api=1&query=Miele+Satellite+%26+Antenna+113+Queenston+St+St.+Catharines"
+
+ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>'
+ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
+ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
+ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.1c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg>'
+ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>'
+
+e = html.escape
+
+
+def head(title, desc, path, extra=""):
+    canon = DOMAIN + path
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}">
+  <link rel="canonical" href="{canon}">
+  <meta name="theme-color" content="#5066b3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Miele Satellite Antenna">
+  <meta property="og:title" content="{e(title)}">
+  <meta property="og:description" content="{e(desc)}">
+  <meta property="og:url" content="{canon}">
+  <meta property="og:image" content="{DOMAIN}/images/satellite-13.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MieleSatellites">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180x180.png">
+  <link rel="manifest" href="/assets/manifest.json">
+  <link rel="preload" href="/fonts/opensans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v={VER}">
+{extra}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+
+def header(home=False):
+    p = "" if home else "/"
+    links = [("services", "#our-services"), ("channels", "#channels"), ("savings", "#savings"),
+             ("gallery", "#gallery"), ("faq", "#faq"), ("contact", "#quote")]
+    items = "\n".join(f'        <li><a href="{p}{h}">{t}</a></li>' for t, h in links)
+    return f'''<div class="topbar"><div class="container">
+  <div><span>Family-run since 1993</span><span>Serving the whole Niagara Region</span></div>
+  <div><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+</div></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{'#home' if home else '/'}" aria-label="Miele Satellite Antenna - home">
+      <img src="/images/logo-icon.png" alt="" width="52" height="40">
+      <span class="brand-name">Miele<small>satellite antenna</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+{items}
+        <li><a class="btn nav-call" href="{p}#quote">Free quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+'''
+
+
+def footer():
+    town_links = "".join(f'<li><a href="/areas/{s}.html">{e(n)}</a></li>' for s, n, *_ in TOWNS)
+    return f'''<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 class="brand-title">Miele Satellite Antenna</h3>
+        <p>113 Queenston St, St. Catharines, ON L2R 2Z5, Canada<br>
+        T.: <a href="{TEL}">+1 {PHONE}</a><br>
+        <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <div class="social">
+          <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{ICON_FB}</a>
+          <a href="{X_URL}" target="_blank" rel="noopener" aria-label="X (Twitter)">{ICON_X}</a>
+        </div>
+      </div>
+      <div>
+        <h3>quick links</h3>
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/services.html">all services</a></li>
+          <li><a href="/#channels">channel finder</a></li>
+          <li><a href="/#savings">savings calculator</a></li>
+          <li><a href="/#faq">faq</a></li>
+          <li><a href="/#quote">free quote</a></li>
+          <li><a href="/privacy-policy.html">privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>areas we serve</h3>
+        <ul class="areas-foot">{town_links}</ul>
+      </div>
+    </div>
+    <p class="copy">Copyright &copy; <span id="year">{date.today().year}</span> Miele Satellite Antenna. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="action-bar">
+  <a class="btn" href="{TEL}">{ICON_PHONE} Call now</a>
+  <a class="btn outline" href="/#quote">Free quote</a>
+</div>
+
+<script src="/js/site.js?v={VER}"></script>
+</body>
+</html>
+'''
+
+
+def town_options(selected=""):
+    opts = ['<option value="">Choose your town…</option>']
+    for s, n, *_ in TOWNS:
+        sel = " selected" if s == selected else ""
+        opts.append(f'<option value="{s}"{sel}>{e(n)}</option>')
+    return "\n".join(opts)
+
+
+def service_options():
+    opts = ['<option value="">Choose a service…</option>']
+    for _, name, *_ in SERVICES:
+        opts.append(f'<option>{e(name[0].upper() + name[1:])}</option>')
+    opts.append('<option>DIY parts / other</option>')
+    return "\n".join(opts)
+
+
+def quote_form():
+    return f'''<form class="form" id="contact-form" action="/contact.php" method="post" enctype="multipart/form-data" novalidate>
+          <div class="form-row">
+            <div><label for="f-name">Name <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
+            <div><label for="f-phone">Telephone <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></div>
+          </div>
+          <div><label for="f-email">Email <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150"></div>
+          <div class="form-row">
+            <div><label for="f-town">Town</label>
+              <select id="f-town" name="town">{town_options()}<option value="other">Other</option></select></div>
+            <div><label for="f-service">What do you need?</label>
+              <select id="f-service" name="service">{service_options()}</select></div>
+          </div>
+          <div><label for="f-message">Tell us about your home or the problem</label>
+            <textarea id="f-message" name="message" maxlength="5000" placeholder="e.g. two-storey house, want Toronto and Buffalo channels on 3 TVs"></textarea></div>
+          <div class="file-drop">
+            <label for="f-photos">Add photos (optional)</label>
+            <input id="f-photos" name="photos[]" type="file" accept="image/*" multiple>
+            <small>Your roof, current antenna or dish. Up to 3 photos, 8 MB each.</small>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="ts" id="f-ts" value="">
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <button class="btn" type="submit">Send my request</button>
+        </form>'''
+
+
+def contact_info():
+    return f'''<ul class="contact-info">
+            <li>{ICON_PHONE}<div>Phone<br><a href="{TEL}">+1 {PHONE}</a></div></li>
+            <li>{ICON_MAIL}<div>Email<br><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
+            <li>{ICON_PIN}<div>Address<br><a href="https://www.google.com/maps/search/?api=1&amp;query=113+Queenston+St,+St.+Catharines,+ON+L2R+2Z5" target="_blank" rel="noopener">113 Queenston St, St. Catharines, ON L2R 2Z5</a></div></li>
+          </ul>'''
+
+
+ARROW = '<svg class="arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 29 33 20 27 11 33z"/></svg>'
+
+# ============================================================ HOME
+def build_home():
+    services = "\n".join(
+        f'<li class="reveal"><a href="/services.html#{s}"><img src="/images/{icon}" alt="" width="64" height="64" loading="lazy">{e(name)}</a></li>'
+        for s, name, icon, _ in SERVICES)
+    gallery = "\n".join(
+        f'<button type="button" data-full="/images/gallery/job-{i}.jpg" aria-label="View photo {i}"><img src="/images/gallery/job-{i}.jpg" alt="Antenna and satellite installation by Miele Satellite Antenna" loading="lazy" width="1000" height="665"></button>'
+        for i in range(1, 7))
+    faq = "\n".join(f'<details><summary>{e(q)}</summary><p>{a}</p></details>' for q, a in FAQ)
+    parts = "".join(f"<li>{e(p)}</li>" for p in DIY_PARTS)
+    brands = "".join(f"<li>{e(b)}</li>" for b in DIY_BRANDS)
+    area_links = "".join(f'<li><a href="/areas/{s}.html">{e(n)}</a></li>' for s, n, *_ in TOWNS)
+
+    ld = {
+        "@context": "https://schema.org", "@type": "LocalBusiness",
+        "name": "Miele Satellite Antenna", "url": DOMAIN + "/",
+        "telephone": "+1-905-684-1900", "email": EMAIL, "foundingDate": "1993",
+        "image": DOMAIN + "/images/satellite-13.jpg",
+        "address": {"@type": "PostalAddress", "streetAddress": "113 Queenston St",
+                    "addressLocality": "St. Catharines", "addressRegion": "ON",
+                    "postalCode": "L2R 2Z5", "addressCountry": "CA"},
+        "areaServed": [n for _, n, *_ in TOWNS],
+        "sameAs": [FACEBOOK, X_URL],
+    }
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(
+            __import__("re").sub("<[^>]+>", "", a))}} for q, a in FAQ]}
+    extra = ('  <script type="application/ld+json">' + json.dumps(ld) + '</script>\n'
+             '  <script type="application/ld+json">' + json.dumps(faq_ld) + '</script>\n')
+
+    page = head("Miele Satellite Antenna | Antenna & Satellite Installation in the Niagara Region",
+                "Family-run antenna and satellite installation, repair and sales in St. Catharines and the whole Niagara Region since 1993. Free quotes: 905-684-1900.",
+                "/", extra) + header(home=True) + f'''
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="hero-slides" aria-hidden="true"><div></div><div></div><div></div></div>
+    <div class="container">
+      <img class="hero-logo" src="/images/logo-icon-white.png" alt="" width="90" height="70">
+      <ul class="badges">
+        <li>{ICON_CHECK} Family-owned since 1993</li>
+        <li>{ICON_CHECK} Neat, tidy installs</li>
+        <li>{ICON_CHECK} Free quotes</li>
+      </ul>
+      <h1>Free HD TV,<strong>installed right.</strong></h1>
+      <p>Antenna and satellite installation, repair and parts for St. Catharines and the whole Niagara Region. Cut the cable bill and watch Toronto, Hamilton and Buffalo channels for free.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{TEL}">{ICON_PHONE} Call {PHONE}</a>
+        <a class="btn ghost" href="#channels">See what channels you can get</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Miele at a glance">
+    <div class="container">
+      <ul>
+        <li><strong data-count="1993" data-plain="1">1993</strong><span>family-run since</span></li>
+        <li><strong data-count="{date.today().year - 1993}" data-suffix="+" data-years="1">{date.today().year - 1993}+</strong><span>years of experience</span></li>
+        <li><strong data-count="20" data-suffix="+">20+</strong><span>free TV stations in reach</span></li>
+        <li><strong data-count="{len(TOWNS)}">{len(TOWNS)}</strong><span>Niagara communities served</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about-us">
+    <div class="container about-grid">
+      <div class="reveal">
+        <h2>about us</h2>
+        <p>Miele Satellite &amp; Antenna is a local, family-operated business founded in 1993, specializing in antenna and satellite installation, repairs and sales. We are based in St. Catharines, Ontario, and serve the whole Niagara Region.</p>
+        <p>As a small local company, our reputation is of utmost importance, and it's how we receive the large majority of our work. We use only top-quality products, installed to a high, neat and tidy standard, and we give excellent after-sales service should you have any problems.</p>
+        <p>We are always available to answer questions by phone or email, and we always aim to do a good job at a fair price.</p>
+        <ul class="area-links" aria-label="Areas we serve">{area_links}</ul>
+      </div>
+      <img class="reveal" src="/images/satellite-17.jpg" alt="HD TV antenna mounted on a mast against a blue sky" width="1000" height="665" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section soft center" id="our-services">
+    <div class="container">
+      <h2>our services</h2>
+      <p class="lead">From a single antenna repair to a complete tower installation, we do it all, and we do it neatly.</p>
+      <ul class="services">
+{services}
+      </ul>
+      <a class="more-link" href="/services.html">More about our services &rarr;</a>
+    </div>
+  </section>
+
+  <section class="section" id="channels">
+    <div class="container">
+      <h2>which channels can you get?</h2>
+      <p class="lead">Niagara sits between Toronto, Hamilton and Buffalo, which makes it one of the best places in Canada for free antenna TV. Pick your town to see which stations you can expect and which way to point your antenna.</p>
+      <div class="finder reveal" id="finder">
+        <div class="finder-controls">
+          <label for="town-select">Your town</label>
+          <select id="town-select">{town_options("st-catharines")}</select>
+        </div>
+        <div id="finder-out" aria-live="polite"></div>
+        <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Hills, trees and tall buildings can change what you receive. We will check the actual signal at your home for free with professional meters.</p>
+        <div class="finder-cta">
+          <a class="btn" href="#quote">Book a free signal check</a>
+          <a class="btn outline" href="{TEL}">{ICON_PHONE} {PHONE}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section savings" id="savings">
+    <div class="container calc">
+      <div class="reveal">
+        <h2>cut your cable bill</h2>
+        <p>An antenna is a one-time cost. After that, every channel it receives is free in full HD, for as long as you own your home. See how much you are spending on TV today.</p>
+        <p>Many families keep a streaming service or two and use an antenna for local news, sports and network shows.</p>
+      </div>
+      <div class="calc-box reveal">
+        <label for="bill">My monthly TV bill</label>
+        <div class="bill-row">
+          <input id="bill" type="range" min="20" max="250" step="5" value="90" aria-describedby="bill-out">
+          <output class="bill-out" id="bill-out" for="bill">$90</output>
+        </div>
+        <div class="calc-results">
+          <div><strong id="r1">$1,080</strong><span>per year</span></div>
+          <div><strong id="r5">$5,400</strong><span>in 5 years</span></div>
+          <div><strong id="r10">$10,800</strong><span>in 10 years</span></div>
+        </div>
+        <p class="calc-note">That is what you could stop paying for TV. With an antenna, local channels cost $0 a month.</p>
+        <a class="btn" href="#quote" style="width:100%;margin-top:14px">Get my free antenna quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft center" id="gallery">
+    <div class="container">
+      <h2>our work</h2>
+      <p class="lead">Neat, solid installations built to handle Niagara weather.</p>
+      <div class="gallery" id="gallery-grid">
+{gallery}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2>what our customers say</h2>
+      <p class="lead">Most of our work comes from word of mouth and returning customers. Were you happy with our work? A quick Google review really helps a small local business.</p>
+      <div class="reviews-box">
+        <!-- REVIEWS: copy this block for each real customer review, then remove the comment marks.
+        <div class="review">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Paste the customer's own words here."</p>
+          <strong>Customer first name, Town</strong>
+        </div>
+        -->
+        <div class="review-cta">
+          <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p><strong>Had us out to your home?</strong><br>Tell others about your experience.</p>
+          <a class="btn" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">Review us on Google</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="diy">
+    <div class="container diy">
+      <div class="reveal">
+        <h2>do-it-yourself parts</h2>
+        <p>Prefer to install it yourself? We carry all the parts you need, and we are happy to give you advice so you get it right the first time. Call ahead to check what's in stock.</p>
+        <ul class="brands" aria-label="Brands">{brands}</ul>
+      </div>
+      <ul class="tick-list reveal">{parts}</ul>
+    </div>
+  </section>
+
+  <section class="section skills" id="our-skills">
+    <div class="container">
+      <h2>why choose us</h2>
+      <ul class="skill-list">
+        <li><strong>{date.today().year - 1993}+ years</strong>of experience, serving Niagara since 1993</li>
+        <li><strong>Troubleshooting</strong>and repair of antennas &amp; satellites, whoever installed them</li>
+        <li><strong>Latest equipment</strong>professional signal meters to aim every install precisely</li>
+        <li><strong>Best signal</strong>the best possible reception for your home and every TV</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section soft center" id="faq">
+    <div class="container">
+      <h2>questions &amp; answers</h2>
+      <div class="faq">
+{faq}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quote">
+    <div class="container">
+      <h2>get a free quote</h2>
+      <p class="lead">Tell us what you need. Photos of your roof or current setup help us give you an accurate price, often without a visit.</p>
+      <div class="contact-grid">
+        <div>
+          {contact_info()}
+          <iframe class="map" title="Map: 113 Queenston St, St. Catharines" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=113+Queenston+St,+St.+Catharines,+ON+L2R+2Z5&amp;output=embed"></iframe>
+        </div>
+        {quote_form()}
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo">
+  <button type="button" aria-label="Close">&times;</button>
+  <img src="" alt="">
+</div>
+''' + footer().replace('<script src="/js/site.js', '<script src="/js/channels-data.js?v=' + VER + '"></script>\n<script src="/js/site.js')
+    open(os.path.join(OUT, "index.html"), "w").write(page)
+
+
+# ============================================================ SERVICES
+def build_services():
+    blocks = "\n".join(f'''      <div class="svc-block" id="{s}">
+        <img src="/images/{icon}" alt="" width="64" height="64" loading="lazy">
+        <div><h2>{e(name[0].upper() + name[1:])}</h2><p>{e(text)}</p></div>
+      </div>''' for s, name, icon, text in SERVICES)
+    page = head("Services | Miele Satellite Antenna, Niagara Region",
+                "HD antenna installation and repair, satellite installation and relocation, towers, rotors, multi-TV hook-ups and more across the Niagara Region.",
+                "/services.html") + header() + f'''
+<main id="main">
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Services</div>
+    <h1>Our services</h1>
+    <p>Everything for free over-the-air TV and satellite in the Niagara Region, from one family business since 1993.</p>
+  </div></section>
+  <section class="section"><div class="container">
+{blocks}
+    <div class="cta-band">
+      <h2 style="text-transform:none">Not sure what you need?</h2>
+      <p>Call us or send a few photos. We'll tell you honestly what will work best.</p>
+      <div class="hero-actions"><a class="btn" href="{TEL}">{ICON_PHONE} {PHONE}</a><a class="btn ghost" href="/#quote">Free quote</a></div>
+    </div>
+  </div></section>
+</main>
+''' + footer()
+    open(os.path.join(OUT, "services.html"), "w").write(page)
+
+
+# ============================================================ TOWN PAGES
+def build_towns(reports):
+    for slug, name, lat, lon in TOWNS:
+        rows = reports[slug]["rows"]
+        summ = reports[slug]["summary"]
+        good = [r for r in rows if r["rating"] in ("strong", "good")]
+        possible = [r for r in rows if r["rating"] == "fringe"]
+        tor, buf = summ["Toronto"], summ["Buffalo"]
+        groups = "<div>"
+        for region in ("Toronto", "Hamilton", "Niagara", "Buffalo"):
+            if region == "Buffalo":
+                groups += "</div><div>"
+            items = "".join(
+                f'<li><span class="ch-num">{r["ch"]}</span><span class="ch-net">{e(r["net"])}<small>{r["call"]} · {r["km"]} km {r["dir"]}</small></span><span class="pill {r["rating"]}">{RATING_TEXT[r["rating"]]}</span></li>'
+                for r in rows if r["region"] == region)
+            groups += f'<div class="ch-group"><h3>{region}</h3><ul class="ch-list">{items}</ul></div>'
+        if len(good) >= 15:
+            verdict = f"{name} is a great spot for antenna TV"
+        elif len(good) >= 10:
+            verdict = f"{name} gets plenty of free channels"
+        else:
+            verdict = f"{name} can get free TV with the right antenna"
+        others = "".join(f'<li><a href="/areas/{s}.html">{e(n)}</a></li>' for s, n, *_ in TOWNS if s != slug)
+        services = "".join(f'<li><a href="/services.html#{s}">{e(n)}</a></li>' for s, n, *_ in SERVICES)
+        intro = (f"{name} is about {tor['km']} km from the CN Tower in Toronto (to the {tor['dir']}) and about "
+                 f"{buf['km']} km from the Buffalo broadcast towers (to the {buf['dir']}). With a properly installed "
+                 f"outdoor antenna, most homes in {name} can expect around {len(good)} stations with a good or strong signal"
+                 + (f", plus {len(possible)} more that are possible with a larger antenna or amplifier." if possible else "."))
+        page = head(f"Antenna & Satellite Installation in {name} | Miele Satellite Antenna",
+                    f"HD antenna and satellite installation and repair in {name}. See which Toronto and Buffalo TV channels you can get in {name}. Free quotes: {PHONE}.",
+                    f"/areas/{slug}.html") + header() + f'''
+<main id="main">
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Areas / {e(name)}</div>
+    <h1>Antenna &amp; satellite installation in {e(name)}</h1>
+    <p>Local, family-run service from St. Catharines since 1993. Free quotes and honest advice.</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2 style="text-transform:none">{e(verdict)}</h2>
+    <p>{e(intro)}</p>
+    <p>Toronto and Buffalo are in different directions from {e(name)}, so to get both we usually recommend a rotor or a two-antenna setup. We will test the signal at your home and recommend the simplest setup that gets you the channels you want.</p>
+    <div class="finder" style="margin-top:20px">
+      <p class="ch-total"><strong>{len(good)}</strong> stations with a good or strong signal in {e(name)}</p>
+      <div class="ch-cols">{groups}</div></div>
+      <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Your exact location, hills and trees can change what you receive.</p>
+    </div>
+    <h2 style="text-transform:none;margin-top:48px">Our services in {e(name)}</h2>
+    <ul class="area-links">{services}</ul>
+    <div class="cta-band">
+      <h2 style="text-transform:none">Get a free quote in {e(name)}</h2>
+      <p>Call us or send a few photos of your home and we'll get back to you quickly.</p>
+      <div class="hero-actions"><a class="btn" href="{TEL}">{ICON_PHONE} {PHONE}</a><a class="btn ghost" href="/#quote">Free quote</a></div>
+    </div>
+    <h2 style="text-transform:none;margin-top:48px">Other areas we serve</h2>
+    <ul class="area-links">{others}</ul>
+  </div></section>
+</main>
+''' + footer()
+        open(os.path.join(OUT, "areas", f"{slug}.html"), "w").write(page)
+
+
+# ============================================================ PRIVACY & 404
+PRIVACY = open(os.path.join(HERE, "privacy_body.html")).read()
+
+
+def build_privacy():
+    page = head("Privacy Policy | Miele Satellite Antenna",
+                "This Privacy Policy governs the manner in which mielesatelliteantenna.com collects, uses, maintains and discloses information collected from users.",
+                "/privacy-policy.html") + header() + PRIVACY + footer()
+    open(os.path.join(OUT, "privacy-policy.html"), "w").write(page)
+
+
+def build_404():
+    page = head("Page not found | Miele Satellite Antenna", "Page not found.", "/404.html",
+                '  <meta name="robots" content="noindex">\n') + header() + f'''
+<main id="main">
+  <section class="page-head"><div class="container"><h1>Page not found</h1></div></section>
+  <section class="section"><div class="container">
+    <p>Sorry, the page you are looking for doesn't exist or has moved.</p>
+    <div class="hero-actions" style="flex-direction:row;flex-wrap:wrap"><a class="btn" href="/">Go to the home page</a><a class="btn outline" style="background:#fff;color:var(--blue)" href="{TEL}">{ICON_PHONE} {PHONE}</a></div>
+  </div></section>
+</main>
+''' + footer()
+    open(os.path.join(OUT, "404.html"), "w").write(page)
+
+
+def build_sitemap():
+    urls = [("/", "1.0"), ("/services.html", "0.8")] + \
+           [(f"/areas/{s}.html", "0.7") for s, *_ in TOWNS] + [("/privacy-policy.html", "0.2")]
+    body = "\n".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in urls)
+    open(os.path.join(OUT, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
+
+
+def main():
+    reports = {}
+    for slug, name, lat, lon in TOWNS:
+        rows = town_report(lat, lon)
+        reports[slug] = {"name": name, "rows": rows, "summary": region_summary(rows)}
+    with open(os.path.join(OUT, "js", "channels-data.js"), "w") as f:
+        f.write("/* Generated by build.py - estimated reception per town */\nwindow.MIELE_CHANNELS = " +
+                json.dumps(reports, separators=(",", ":"), ensure_ascii=False) + ";\n")
+    build_home(); build_services(); build_towns(reports); build_privacy(); build_404(); build_sitemap()
+    print("built")
+
+
+if __name__ == "__main__":
+    main()
