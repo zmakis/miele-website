@@ -19,6 +19,13 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
   }
 
+  // ---------- Holiday decorations: only Dec 1 - Jan 7
+  (function () {
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var season = m === 11 || (m === 0 && day <= 7);
+    if (!season) body.classList.add('holiday-off');
+  })();
+
   // ---------- Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

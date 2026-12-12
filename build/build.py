@@ -7,7 +7,9 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "3"
+VER = "4"
+# Christmas hat + holiday banner on the home page. Shown Dec 1 - Jan 7 only (see site.js).
+HOLIDAY = True
 PHONE = "905-684-1900"
 TEL = "tel:+19056841900"
 EMAIL = "info@mielesatelliteantenna.com"
@@ -61,14 +63,21 @@ def header(home=False):
     links = [("starlink", "#starlink"), ("services", "#our-services"), ("channels", "#channels"), ("savings", "#savings"),
              ("gallery", "#gallery"), ("faq", "#faq"), ("contact", "#quote")]
     items = "\n".join(f'        <li><a href="{p}{h}">{t}</a></li>' for t, h in links)
-    return f'''<div class="topbar"><div class="container">
+    hat = '<img class="santa-hat holiday-only" src="/images/santa-hat.svg" alt="" width="40" height="33">' if (home and HOLIDAY) else ""
+    banner = ('''<div class="holiday-banner holiday-only" role="note"><div class="container">
+  <span class="snow" aria-hidden="true">&#10052;</span>
+  <strong>Happy Holidays &amp; Merry Christmas</strong> to everybody from the Miele family!
+  <span class="snow" aria-hidden="true">&#10052;</span>
+</div></div>
+''' if (home and HOLIDAY) else "")
+    return banner + f'''<div class="topbar"><div class="container">
   <div><span>Family-run since 1993</span><span>Serving the whole Niagara Region</span></div>
   <div><a href="{TEL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{'#home' if home else '/'}" aria-label="Miele Satellite Antenna - home">
-      <img src="/images/logo-icon.png" alt="" width="52" height="40">
+      <span class="brand-logo"><img src="/images/logo-icon.png" alt="" width="52" height="40">{hat}</span>
       <span class="brand-name">Miele<small>satellite antenna</small></span>
     </a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">

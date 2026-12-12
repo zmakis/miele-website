@@ -354,3 +354,15 @@ body { padding-bottom: 72px; }
 .services img[src$=".svg"] { opacity: .85; }
 @media (min-width: 640px) { .starlink-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 960px) { .starlink-grid { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
+
+/* ================= Holiday season (hidden automatically after Jan 7) ================= */
+.brand-logo { position: relative; display: inline-block; line-height: 0; }
+.santa-hat { position: absolute; width: 34px; height: auto; left: -9px; top: -14px; transform: rotate(-22deg); pointer-events: none; }
+.holiday-banner { background: linear-gradient(90deg, #b81f1f, #d62f2f 50%, #1f7a43); color: #fff; text-align: center; font-size: .9rem; padding: 8px 0; }
+.holiday-banner .container { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.holiday-banner .snow { opacity: .9; animation: twinkle 2.4s ease-in-out infinite; }
+.holiday-banner .snow:last-child { animation-delay: 1.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .4; transform: rotate(0); } 50% { opacity: 1; transform: rotate(30deg); } }
+.holiday-off .holiday-only { display: none !important; }
+@media (min-width: 960px) { .santa-hat { width: 40px; left: -11px; top: -17px; } }
+@media (prefers-reduced-motion: reduce) { .holiday-banner .snow { animation: none; } }
