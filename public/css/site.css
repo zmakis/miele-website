@@ -336,3 +336,21 @@ body { padding-bottom: 72px; }
   .hero-slides div { animation: none; }
   .hero-slides div:nth-child(1) { opacity: 1; }
 }
+
+/* ================= Starlink section (Dec 2026) ================= */
+.badges .badge-new { background: #f1c84b; border-color: #f1c84b; padding: 0; }
+.badges .badge-new a { display: block; padding: 5px 12px; color: #1f2b52; font-weight: 700; text-decoration: none; }
+.starlink { background: linear-gradient(180deg, #f4f6fb, #ffffff); border-bottom: 1px solid var(--line); }
+.starlink-grid { display: grid; gap: 32px; align-items: center; }
+.new-tag { display: inline-block; background: #f1c84b; color: #1f2b52; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+.starlink-list { margin: 18px 0 24px; grid-template-columns: 1fr; }
+.btn.outline-blue { background: #fff; color: var(--blue); }
+.starlink-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.starlink-photos figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(31,43,82,.12); background: #dfe6f5; }
+.starlink-photos .sl-main { grid-column: 1 / -1; }
+.starlink-photos img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.starlink-photos figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(31,43,82,.82); color: #fff; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.sl-note { font-size: .72rem; color: var(--muted); margin: 24px 0 0; }
+.services img[src$=".svg"] { opacity: .85; }
+@media (min-width: 640px) { .starlink-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .starlink-grid { grid-template-columns: 1fr 1.1fr; gap: 56px; } }

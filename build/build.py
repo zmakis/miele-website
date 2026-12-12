@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "2"
+VER = "3"
 PHONE = "905-684-1900"
 TEL = "tel:+19056841900"
 EMAIL = "info@mielesatelliteantenna.com"
@@ -58,7 +58,7 @@ def head(title, desc, path, extra=""):
 
 def header(home=False):
     p = "" if home else "/"
-    links = [("services", "#our-services"), ("channels", "#channels"), ("savings", "#savings"),
+    links = [("starlink", "#starlink"), ("services", "#our-services"), ("channels", "#channels"), ("savings", "#savings"),
              ("gallery", "#gallery"), ("faq", "#faq"), ("contact", "#quote")]
     items = "\n".join(f'        <li><a href="{p}{h}">{t}</a></li>' for t, h in links)
     return f'''<div class="topbar"><div class="container">
@@ -230,6 +230,7 @@ def build_home():
     <div class="container">
       <img class="hero-logo" src="/images/logo-icon-white.png" alt="" width="90" height="70">
       <ul class="badges">
+        <li class="badge-new"><a href="#starlink">NEW: Starlink installation</a></li>
         <li>{ICON_CHECK} Family-owned since 1993</li>
         <li>{ICON_CHECK} Neat, tidy installs</li>
         <li>{ICON_CHECK} Free quotes</li>
@@ -251,6 +252,36 @@ def build_home():
         <li><strong data-count="20" data-suffix="+">20+</strong><span>free TV stations in reach</span></li>
         <li><strong data-count="{len(TOWNS)}">{len(TOWNS)}</strong><span>Niagara communities served</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section starlink" id="starlink">
+    <div class="container">
+      <div class="starlink-grid">
+        <div class="reveal">
+          <span class="new-tag">New service</span>
+          <h2 style="text-transform:none">Starlink installation</h2>
+          <p class="lead">Got a Starlink kit, or thinking about one? Let a local installer put it up properly, so it stays put through Niagara wind, snow and ice.</p>
+          <ul class="tick-list starlink-list">
+            <li>Roof, chimney, wall &amp; pole mounts</li>
+            <li>Standard and compact dishes</li>
+            <li>Clear-sky spot checked before we drill</li>
+            <li>Neat cable run, sealed through the wall</li>
+            <li>Router set up for the best Wi-Fi</li>
+            <li>Moving a dish off the ground or deck</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn" href="#quote" data-service="Starlink installation">Get a Starlink quote</a>
+            <a class="btn outline-blue" href="{TEL}">{ICON_PHONE} {PHONE}</a>
+          </div>
+        </div>
+        <div class="starlink-photos reveal">
+          <figure class="sl-main"><img src="/images/starlink/starlink-1.svg" alt="Installer on a ladder mounting a satellite internet dish on a house roof" width="600" height="450"><figcaption>Roof &amp; ridge mounts</figcaption></figure>
+          <figure><img src="/images/starlink/starlink-2.svg" alt="Satellite internet dish on a wall bracket with a neat cable run" width="600" height="450" loading="lazy"><figcaption>Wall &amp; eave mounts</figcaption></figure>
+          <figure><img src="/images/starlink/starlink-3.svg" alt="Compact satellite internet dish at a cottage" width="600" height="450" loading="lazy"><figcaption>Cottages &amp; compact kits</figcaption></figure>
+        </div>
+      </div>
+      <p class="sl-note">Starlink is a trademark of Space Exploration Technologies Corp. Miele Satellite Antenna is an independent local installer.</p>
     </div>
   </section>
 

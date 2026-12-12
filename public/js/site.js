@@ -155,6 +155,17 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   }
 
+  // ---------- Buttons that pre-pick a service in the quote form
+  document.querySelectorAll('[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sel = document.getElementById('f-service');
+      if (!sel) return;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === a.dataset.service) { sel.selectedIndex = i; break; }
+      }
+    });
+  });
+
   // ---------- Quote form
   var form = document.getElementById('contact-form');
   if (!form) return;

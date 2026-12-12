@@ -135,6 +135,11 @@ def region_summary(rows):
 
 # ---------------------------------------------------------------- services
 SERVICES = [
+    ("starlink", "Starlink installation", "icon-starlink.svg",
+     "New! We install Starlink satellite internet kits, standard and compact. We find a spot with a clear "
+     "view of the sky, mount the dish solidly on the roof, chimney, wall or a pole, run the cable neatly "
+     "into the house and seal it, and set up the router where you get the best Wi-Fi. Already have a kit "
+     "sitting on the ground or the deck? We can move it up to a proper mount."),
     ("hd-antenna", "HD antenna installation and repairs", "icon-antenna.png",
      "We install rooftop, attic, chimney and wall-mounted HD antennas, sized and aimed for your home, "
      "so you get every free channel your location can receive. Already have an antenna that has stopped "
@@ -168,6 +173,10 @@ SERVICES = [
 
 # ---------------------------------------------------------------- FAQ
 FAQ = [
+    ("Do you install Starlink?",
+     "Yes. We professionally mount Starlink dishes, standard and compact, on roofs, chimneys, walls and poles, "
+     "with a neat sealed cable run into the house and router setup. Bring your own kit, or ask us about "
+     "getting one. Call 905-684-1900 or use the <a href=\"#quote\">quote form</a> with a photo of your house."),
     ("Is antenna TV really free?",
      "Yes. Once the antenna is installed there are no monthly fees. TV stations broadcast over the air "
      "for free in HD, and any modern TV with a built-in digital tuner can receive them."),
