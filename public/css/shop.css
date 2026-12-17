@@ -78,3 +78,9 @@ body.admin { padding-bottom: 40px; background: var(--bg-soft); }
 .form .check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
 .form .check input, .form input[type=checkbox] { width: auto; }
 .ai-body .pill { justify-self: start; }
+.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.photo-btns .btn { display: flex; cursor: pointer; font-size: .9rem; padding: 10px; }
+.file-drop .photo-btns label { margin: 0; }
+.thumbs .thumb { position: relative; display: inline-block; }
+.thumbs .thumb button { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #b91c1c; color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }

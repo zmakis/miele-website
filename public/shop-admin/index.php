@@ -62,7 +62,9 @@ if ($serverUser !== '' && empty($_SESSION['ok'])) {
 $loggedIn = !empty($_SESSION['ok']);
 
 // ------------------------------------------------------------ actions
-if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    $err = 'The photos were too big to upload all at once. Try fewer photos at a time.';
+} elseif ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($_SESSION['csrf'] ?? '', (string) ($_POST['csrf'] ?? ''))) {
         $err = 'Your session expired. Please try again.';
     } else {
@@ -99,11 +101,14 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $item['photos'] = array_values($item['photos']);
             // new photos
+            $photoProblems = 0;
             if (!empty($_FILES['photos']) && is_array($_FILES['photos']['tmp_name'])) {
                 foreach ($_FILES['photos']['tmp_name'] as $n => $tmp) {
+                    $e = $_FILES['photos']['error'][$n] ?? UPLOAD_ERR_NO_FILE;
+                    if ($e === UPLOAD_ERR_NO_FILE) continue;
                     if (count($item['photos']) >= 6) break;
-                    if (($_FILES['photos']['error'][$n] ?? 1) !== UPLOAD_ERR_OK) continue;
-                    if (($name = shop_save_photo($tmp)) !== null) $item['photos'][] = $name;
+                    if ($e !== UPLOAD_ERR_OK) { $photoProblems++; continue; }
+                    if (($name = shop_save_photo($tmp)) !== null) $item['photos'][] = $name; else $photoProblems++;
                 }
             }
             if ($item['title'] === '') {
@@ -111,7 +116,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 if ($existing !== null) $items[$existing] = $item; else array_unshift($items, $item);
                 shop_save_items($items);
-                header('Location: ./?saved=' . $item['id'] . '#item-' . $item['id']); exit;
+                header('Location: ./?saved=' . $item['id'] . ($photoProblems ? '&photoerr=' . $photoProblems : '') . '#item-' . $item['id']); exit;
             }
         }
 
@@ -145,6 +150,7 @@ if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 if (isset($_GET['saved'])) $msg = 'Saved. It is on the website now.';
+if (isset($_GET['photoerr'])) $err = (int) $_GET['photoerr'] . ' photo(s) could not be added. Use JPG or PNG photos (on iPhone: Settings > Camera > Formats > Most Compatible), then Edit the item and add them again.';
 if (isset($_GET['done'])) $msg = 'Updated.';
 if (isset($_GET['settings'])) $msg = 'Delivery settings saved.';
 
@@ -196,9 +202,14 @@ $aiReady = is_readable(shop_data_dir() . '/anthropic.key');
     <input type="hidden" name="id" value="<?= h($it['id']) ?>">
 
     <div class="file-drop">
-      <label for="photos">Photos (take them with your phone)</label>
-      <input id="photos" type="file" name="photos[]" accept="image/*" multiple>
-      <small>Up to 6 photos. They are made smaller automatically.</small>
+      <label>Photos</label>
+      <div class="photo-btns">
+        <label class="btn" for="photos-cam">&#128247; Take a photo</label>
+        <label class="btn outline" for="photos">Choose from gallery</label>
+      </div>
+      <input id="photos-cam" class="vh" type="file" name="photos[]" accept="image/*" capture="environment">
+      <input id="photos" class="vh" type="file" name="photos[]" accept="image/*" multiple>
+      <small>Up to 6 photos. Take them one at a time, or pick several from the gallery.</small>
       <div class="thumbs" id="thumbs"></div>
       <?php if ($aiReady): ?><button type="button" class="btn ai-btn" id="ai-fill" hidden>&#10024; Fill in the details from the photo</button><?php endif; ?>
       <div class="form-status" id="ai-status"></div>
@@ -287,16 +298,62 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     else { prompt('Copy this:', t); }
   });
 });
-var ph = document.getElementById('photos'), th = document.getElementById('thumbs'), ai = document.getElementById('ai-fill'), aist = document.getElementById('ai-status');
-if (ph && th) ph.addEventListener('change', function () {
+// Make phone photos small (max 1600px JPEG) before they are sent, so big photos never hit the server's upload limit.
+function shrinkPhoto(file) {
+  return new Promise(function (resolve) {
+    if (!/^image\//.test(file.type) || !window.createImageBitmap) return resolve(file);
+    createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+      var max = 1600, s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      c.toBlob(function (b) { resolve(b ? new File([b], (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.85);
+    }).catch(function () { resolve(file); });
+  });
+}
+var picked = [];
+function addPicked(input) {
+  Array.prototype.forEach.call(input.files, function (f) { if (picked.length < 6) picked.push(f); });
+  input.value = '';
+  renderThumbs();
+}
+function renderThumbs() {
+  var th = document.getElementById('thumbs'); if (!th) return;
   th.innerHTML = '';
-  Array.prototype.slice.call(ph.files, 0, 6).forEach(function (f) { var i = document.createElement('img'); i.src = URL.createObjectURL(f); th.appendChild(i); });
-  if (ai) ai.hidden = !ph.files.length;
+  picked.forEach(function (f, i) {
+    var w = document.createElement('span'); w.className = 'thumb';
+    var img = document.createElement('img'); img.src = URL.createObjectURL(f); img.alt = '';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', 'Remove photo');
+    x.onclick = function () { picked.splice(i, 1); renderThumbs(); };
+    w.appendChild(img); w.appendChild(x); th.appendChild(w);
+  });
+  var ai = document.getElementById('ai-fill'); if (ai) ai.hidden = !picked.length;
+}
+['photos', 'photos-cam'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', function () { addPicked(el); }); });
+
+var itemForm = document.querySelector('form input[name=action][value=save]');
+itemForm = itemForm && itemForm.form;
+if (itemForm) itemForm.addEventListener('submit', function (e) {
+  if (!picked.length || !window.fetch) return;   // no new photos: normal submit
+  e.preventDefault();
+  var btn = itemForm.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Saving photos...';
+  Promise.all(picked.map(shrinkPhoto)).then(function (small) {
+    var fd = new FormData(itemForm);
+    fd.delete('photos[]');
+    small.forEach(function (f) { fd.append('photos[]', f, f.name); });
+    return fetch(itemForm.action || location.href, { method: 'POST', body: fd, credentials: 'same-origin' });
+  }).then(function (r) { location.href = r.url; })
+    .catch(function () { btn.disabled = false; btn.textContent = 'Save and put on the website'; alert('Could not save. Check your connection and try again.'); });
 });
+
+var ai = document.getElementById('ai-fill'), aist = document.getElementById('ai-status');
 if (ai) ai.addEventListener('click', function () {
-  if (!ph.files.length) return;
+  if (!picked.length) return;
   var fd = new FormData();
-  fd.append('photo', ph.files[0]);
+  shrinkPhoto(picked[0]).then(function (f) {
+  fd.append('photo', f, f.name);
   fd.append('csrf', <?= json_encode($csrf) ?>);
   ai.disabled = true; aist.className = 'form-status ok'; aist.textContent = 'Looking at the photo... (about 10 seconds)';
   fetch('ai.php', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (d) {
@@ -310,6 +367,7 @@ if (ai) ai.addEventListener('click', function () {
     aist.textContent = 'Done. Check the details, add your own notes, set the price, and save.' + (d.confidence === 'low' ? ' (The AI was not sure, please check carefully.)' : '');
   }).catch(function () { aist.className = 'form-status err'; aist.textContent = 'Something went wrong. Fill it in by hand this time.'; })
     .then(function () { ai.disabled = false; });
+  });
 });
 </script>
 </body>
