@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "12"
+VER = "13"
 # Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -304,12 +304,12 @@ def build_home():
           </div>
         </div>
         <div class="starlink-photos reveal">
-          <figure class="sl-main"><img src="/images/starlink/starlink-1.jpg" alt="Installer on a ladder mounting a satellite dish on a brick house" width="600" height="450"><figcaption>Roof &amp; ridge mounts</figcaption></figure>
-          <figure><img src="/images/starlink/starlink-2.jpg" alt="Satellite dish mounted under the eave of a house, with a ladder" width="600" height="450" loading="lazy"><figcaption>Wall &amp; eave mounts</figcaption></figure>
+          <figure class="sl-main"><img src="/images/starlink/starlink-1.jpg" alt="Installer setting up a Starlink dish on a brick chimney" width="600" height="450"><figcaption>Roof &amp; chimney mounts</figcaption></figure>
+          <figure><img src="/images/starlink/starlink-2.jpg" alt="Starlink dish on a pole beside a travel trailer" width="600" height="450" loading="lazy"><figcaption>Pole &amp; RV mounts</figcaption></figure>
           <figure><img src="/images/starlink/starlink-3.jpg" alt="Starlink dish on its stand outdoors among trees" width="600" height="450" loading="lazy"><figcaption>Cottages &amp; compact kits</figcaption></figure>
         </div>
       </div>
-      <p class="sl-note">Starlink is a trademark of Space Exploration Technologies Corp. Miele Satellite Antenna is an independent local installer.</p>
+      <p class="sl-note">Starlink is a trademark of Space Exploration Technologies Corp. Miele Satellite Antenna is an independent local installer. Top photo: Horacio Cambeiro / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped).</p>
     </div>
   </section>
 
