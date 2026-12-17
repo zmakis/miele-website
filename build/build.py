@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "10"
+VER = "11"
 # Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -304,9 +304,9 @@ def build_home():
           </div>
         </div>
         <div class="starlink-photos reveal">
-          <figure class="sl-main"><img src="/images/starlink/starlink-1.svg" alt="Installer on a ladder mounting a satellite internet dish on a house roof" width="600" height="450"><figcaption>Roof &amp; ridge mounts</figcaption></figure>
-          <figure><img src="/images/starlink/starlink-2.svg" alt="Satellite internet dish on a wall bracket with a neat cable run" width="600" height="450" loading="lazy"><figcaption>Wall &amp; eave mounts</figcaption></figure>
-          <figure><img src="/images/starlink/starlink-3.svg" alt="Compact satellite internet dish at a cottage" width="600" height="450" loading="lazy"><figcaption>Cottages &amp; compact kits</figcaption></figure>
+          <figure class="sl-main"><img src="/images/starlink/starlink-1.jpg" alt="Installer on a ladder mounting a satellite dish on a brick house" width="600" height="450"><figcaption>Roof &amp; ridge mounts</figcaption></figure>
+          <figure><img src="/images/starlink/starlink-2.jpg" alt="Satellite dish mounted under the eave of a house, with a ladder" width="600" height="450" loading="lazy"><figcaption>Wall &amp; eave mounts</figcaption></figure>
+          <figure><img src="/images/starlink/starlink-3.jpg" alt="Starlink dish on its stand outdoors among trees" width="600" height="450" loading="lazy"><figcaption>Cottages &amp; compact kits</figcaption></figure>
         </div>
       </div>
       <p class="sl-note">Starlink is a trademark of Space Exploration Technologies Corp. Miele Satellite Antenna is an independent local installer.</p>
