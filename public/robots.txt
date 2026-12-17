@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /shop-admin/
 
 Sitemap: https://www.mielesatelliteantenna.com/sitemap.xml

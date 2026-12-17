@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "4"
+VER = "5"
 # Christmas hat + holiday banner on the home page. Shown Dec 1 - Jan 7 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -62,7 +62,8 @@ def header(home=False):
     p = "" if home else "/"
     links = [("starlink", "#starlink"), ("services", "#our-services"), ("channels", "#channels"), ("savings", "#savings"),
              ("gallery", "#gallery"), ("faq", "#faq"), ("contact", "#quote")]
-    items = "\n".join(f'        <li><a href="{p}{h}">{t}</a></li>' for t, h in links)
+    links.insert(2, ("parts", "/parts.php"))
+    items = "\n".join(f'        <li><a href="{h if h.startswith('/') else p + h}">{t}</a></li>' for t, h in links)
     hat = '<img class="santa-hat holiday-only" src="/images/santa-hat.svg" alt="" width="40" height="33">' if (home and HOLIDAY) else ""
     banner = ('''<div class="holiday-banner holiday-only" role="note"><div class="container">
   <span class="snow" aria-hidden="true">&#10052;</span>
@@ -114,6 +115,7 @@ def footer():
         <ul>
           <li><a href="/">home</a></li>
           <li><a href="/services.html">all services</a></li>
+          <li><a href="/parts.php">parts store</a></li>
           <li><a href="/#channels">channel finder</a></li>
           <li><a href="/#savings">savings calculator</a></li>
           <li><a href="/#faq">faq</a></li>
@@ -398,6 +400,7 @@ def build_home():
         <h2>do-it-yourself parts</h2>
         <p>Prefer to install it yourself? We carry all the parts you need, and we are happy to give you advice so you get it right the first time. Call ahead to check what's in stock.</p>
         <ul class="brands" aria-label="Brands">{brands}</ul>
+        <p style="margin-top:20px"><a class="btn" href="/parts.php">Shop parts online</a></p>
       </div>
       <ul class="tick-list reveal">{parts}</ul>
     </div>
@@ -563,9 +566,98 @@ def build_404():
     open(os.path.join(OUT, "404.html"), "w").write(page)
 
 
+def build_parts():
+    php_top = """<?php
+require __DIR__ . '/includes/shop.php';
+$settings = shop_settings();
+$all = array_values(array_filter(shop_items(), function ($i) { return in_array($i['status'], ['available', 'reserved'], true); }));
+$cats = array_values(array_unique(array_filter(array_map(function ($i) { return $i['category']; }, $all))));
+sort($cats);
+?>"""
+    body = head("Antenna & Satellite Parts for Sale | Miele Satellite Antenna, St. Catharines",
+                "Antennas, mounts, masts, cable, splitters and satellite parts for sale in St. Catharines. Reserve online, pick up or get it delivered in the Niagara Region.",
+                "/parts.php") + header() + f'''
+<main id="main">
+  <section class="page-head"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Parts store</div>
+    <h1>Parts store</h1>
+    <p>Antennas, mounts, cable and more. Reserve online and pay when you pick it up, or have it delivered.</p>
+  </div></section>
+  <section class="section" style="padding-top:28px"><div class="container">
+    <div class="shop-info">
+      <div><strong>Reserve online</strong>No payment online. Pay at pickup or on delivery.</div>
+      <div><strong>Pickup</strong><?= h($settings['pickup_note']) ?></div>
+      <div><strong>Delivery</strong><?= $settings['delivery_enabled'] ? 'Anywhere in the ' . h($settings['delivery_area']) . ' for ' . shop_money($settings['delivery_fee']) . '.' : 'Pickup only for now.' ?></div>
+    </div>
+<?php if (!$all): ?>
+    <div class="shop-empty"><p><strong>New items are coming soon.</strong><br>Looking for something specific? Call <a href="{TEL}">{PHONE}</a>, we probably have it.</p></div>
+<?php else: ?>
+<?php if (count($cats) > 1): ?>
+    <div class="shop-filters" role="group" aria-label="Filter by type"><button type="button" class="on" data-cat="">All</button><?php foreach ($cats as $c): ?><button type="button" data-cat="<?= h($c) ?>"><?= h($c) ?></button><?php endforeach; ?></div>
+<?php endif; ?>
+    <div class="shop-grid" id="shop-grid">
+<?php foreach ($all as $it): ?>
+      <article class="shop-card<?= $it['status'] === 'reserved' ? ' is-reserved' : '' ?>" id="item-<?= h($it['id']) ?>" data-cat="<?= h($it['category']) ?>">
+        <div class="sc-photo"><?php if ($it['photos']): ?><img src="/shop-photos/<?= h($it['photos'][0]) ?>" alt="<?= h($it['title']) ?>" loading="lazy"><?php endif; ?><?php if ($it['condition'] === 'New'): ?><span class="sc-tag">New</span><?php endif; ?></div>
+        <div class="sc-body">
+          <h3><?= h($it['title']) ?></h3>
+          <div class="sc-price"><?= shop_money($it['price']) ?></div>
+          <div class="sc-meta"><?= h($it['condition']) ?><?= !empty($it['delivery']) && $settings['delivery_enabled'] ? ' · pickup or delivery' : ' · pickup' ?></div>
+          <button class="btn" type="button" data-open="<?= h($it['id']) ?>">View &amp; reserve</button>
+        </div>
+        <script type="application/json" class="item-data"><?= json_encode(['id' => $it['id'], 'title' => $it['title'], 'price' => (float) $it['price'], 'priceText' => shop_money($it['price']), 'condition' => $it['condition'], 'qty' => (int) $it['qty'], 'notes' => $it['notes'] ?? '', 'description' => $it['description'], 'delivery' => !empty($it['delivery']) && $settings['delivery_enabled'], 'photos' => $it['photos'], 'status' => $it['status']], JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+      </article>
+<?php endforeach; ?>
+    </div>
+<?php endif; ?>
+    <div class="cta-band">
+      <h2 style="text-transform:none">Need it installed?</h2>
+      <p>We have been installing antennas and satellites in Niagara since 1993. Buy the part, and we can put it up for you.</p>
+      <div class="hero-actions"><a class="btn" href="{TEL}">{ICON_PHONE} {PHONE}</a><a class="btn ghost" href="/#quote">Free installation quote</a></div>
+    </div>
+  </div></section>
+</main>
+
+<div class="modal" id="item-modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box">
+    <div class="modal-head"><div><h2 id="m-title"></h2><div class="sc-price" id="m-price"></div><div class="sc-meta" id="m-meta"></div></div><button class="modal-close" type="button" aria-label="Close">&times;</button></div>
+    <div class="modal-gallery" id="m-gallery"></div>
+    <p class="sc-notes" id="m-notes"></p>
+    <p class="modal-desc" id="m-desc"></p>
+    <form class="form" id="reserve-form" novalidate>
+      <h3 style="margin:8px 0 0">Reserve it</h3>
+      <input type="hidden" name="item" id="m-item">
+      <input type="hidden" name="ts" id="m-ts">
+      <div class="method" id="m-method">
+        <label><input type="radio" name="method" value="pickup" checked>Pickup<small>St. Catharines, free</small></label>
+        <label id="m-deliv-opt"><input type="radio" name="method" value="delivery">Delivery<small id="m-deliv-text"></small></label>
+      </div>
+      <div id="m-addr-wrap" hidden><label for="m-addr">Delivery address <span class="req">*</span></label><input id="m-addr" name="address" autocomplete="street-address" maxlength="200"></div>
+      <div class="form-row">
+        <div><label for="m-name">Name <span class="req">*</span></label><input id="m-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <div><label for="m-phone">Phone <span class="req">*</span></label><input id="m-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div>
+      </div>
+      <div class="form-row">
+        <div><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" maxlength="150"></div>
+        <div><label for="m-qty">Quantity</label><input id="m-qty" name="qty" type="number" min="1" value="1"></div>
+      </div>
+      <div><label for="m-note">Note</label><textarea id="m-note" name="note" rows="2" maxlength="1000" placeholder="Best time to call, questions..."></textarea></div>
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="total-line">Total: <strong id="m-total"></strong> <small>(pay at pickup / on delivery)</small></p>
+      <div class="form-status" id="m-status" role="status" aria-live="polite"></div>
+      <button class="btn" type="submit" style="width:100%">Reserve</button>
+    </form>
+  </div>
+</div>
+<script>window.SHOP_DELIVERY_FEE = <?= json_encode((float) $settings['delivery_fee']) ?>; window.SHOP_DELIVERY_FEE_TEXT = <?= json_encode(shop_money($settings['delivery_fee'])) ?>;</script>
+''' + footer().replace('<script src="/js/site.js', '<script src="/js/shop.js?v=' + VER + '"></script>\n<script src="/js/site.js')
+    body = body.replace('<link rel="stylesheet" href="/css/site.css?v=' + VER + '">', '<link rel="stylesheet" href="/css/site.css?v=' + VER + '">\n  <link rel="stylesheet" href="/css/shop.css?v=' + VER + '">')
+    open(os.path.join(OUT, "parts.php"), "w").write(php_top + body)
+
+
 def build_sitemap():
     urls = [("/", "1.0"), ("/services.html", "0.8")] + \
-           [(f"/areas/{s}.html", "0.7") for s, *_ in TOWNS] + [("/privacy-policy.html", "0.2")]
+           [("/parts.php", "0.8")] + [(f"/areas/{s}.html", "0.7") for s, *_ in TOWNS] + [("/privacy-policy.html", "0.2")]
     body = "\n".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in urls)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
@@ -579,7 +671,7 @@ def main():
     with open(os.path.join(OUT, "js", "channels-data.js"), "w") as f:
         f.write("/* Generated by build.py - estimated reception per town */\nwindow.MIELE_CHANNELS = " +
                 json.dumps(reports, separators=(",", ":"), ensure_ascii=False) + ";\n")
-    build_home(); build_services(); build_towns(reports); build_privacy(); build_404(); build_sitemap()
+    build_home(); build_services(); build_towns(reports); build_privacy(); build_404(); build_parts(); build_sitemap()
     print("built")
 
 

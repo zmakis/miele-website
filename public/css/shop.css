@@ -1,0 +1,80 @@
+/* ================= Parts store ================= */
+.shop-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 8px; }
+.shop-filters button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .88rem; cursor: pointer; }
+.shop-filters button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+.shop-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.shop-card .sc-photo { aspect-ratio: 1 / 1; background: var(--bg-soft); position: relative; }
+.shop-card .sc-photo img { width: 100%; height: 100%; object-fit: cover; }
+.shop-card .sc-tag { position: absolute; left: 8px; top: 8px; background: #f1c84b; color: #1f2b52; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.shop-card .sc-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.shop-card h3 { font-size: .98rem; margin: 0; }
+.shop-card .sc-price { font-size: 1.25rem; font-weight: 700; color: var(--blue); }
+.shop-card .sc-meta { font-size: .78rem; color: var(--muted); }
+.shop-card .btn { margin-top: auto; min-height: 42px; padding: 8px 12px; font-size: .9rem; }
+.shop-card.is-reserved .sc-photo::after { content: "Reserved"; position: absolute; inset: auto 0 0 0; background: rgba(31,43,82,.85); color: #fff; text-align: center; font-weight: 700; font-size: .85rem; padding: 6px; }
+.shop-empty { background: var(--bg-soft); border-radius: 12px; padding: 28px; text-align: center; margin-top: 24px; }
+.shop-info { display: grid; gap: 12px; margin-top: 20px; }
+.shop-info div { background: var(--bg-soft); border-radius: 10px; padding: 14px 16px; font-size: .92rem; }
+.shop-info strong { display: block; }
+.modal { position: fixed; inset: 0; z-index: 120; background: rgba(10,14,30,.6); display: none; align-items: flex-end; justify-content: center; }
+.modal.open { display: flex; }
+.modal-box { background: #fff; width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; border-radius: 16px 16px 0 0; padding: 20px; }
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.modal-head h2 { font-size: 1.2rem; text-transform: none; margin: 0; }
+.modal-head h2::after { display: none; }
+.modal-close { border: 0; background: var(--bg-soft); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; flex: none; }
+.modal-gallery { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; scroll-snap-type: x mandatory; }
+.modal-gallery img { width: 82%; flex: none; border-radius: 10px; scroll-snap-align: start; aspect-ratio: 4 / 3; object-fit: cover; }
+.modal-desc { white-space: pre-line; color: #4b5260; font-size: .95rem; }
+.method { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.method label { border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; font-weight: 700; font-size: .92rem; }
+.method label small { display: block; font-weight: 400; color: var(--muted); }
+.method input { margin-right: 6px; }
+.method label:has(input:checked) { border-color: var(--blue); background: #eef1fa; }
+.total-line { font-size: 1.05rem; }
+.total-line strong { color: var(--blue); font-size: 1.3rem; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400 !important; }
+@media (min-width: 640px) {
+  .shop-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .modal { align-items: center; }
+  .modal-box { border-radius: 16px; }
+  .shop-info { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) { .shop-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* owner page */
+body.admin { padding-bottom: 40px; background: var(--bg-soft); }
+.admin-top { background: var(--ink); color: #fff; }
+.admin-top .container { display: flex; justify-content: space-between; align-items: center; min-height: 54px; gap: 10px; flex-wrap: wrap; }
+.admin-top a { color: #fff; text-decoration: none; }
+.admin-main { padding-top: 20px; }
+.admin-main h1 { font-size: 1.5rem; font-weight: 700; }
+.admin-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.login-card { max-width: 380px; margin: 40px auto; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.admin-head h1 { margin: 0; }
+.admin-list { display: grid; gap: 10px; }
+.admin-item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.admin-item.status-sold, .admin-item.status-hidden { opacity: .6; }
+.ai-photo { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; background: var(--bg-soft); }
+.ai-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ai-body { display: grid; gap: 4px; font-size: .92rem; }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.ai-actions form { margin: 0; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: .82rem; }
+.btn.outline { background: #fff; color: var(--blue); }
+.btn.danger { background: #fff; color: #b91c1c; border-color: #f0b4b4; }
+.cur-photos { display: flex; gap: 8px; flex-wrap: wrap; }
+.cur-photos label { display: grid; gap: 4px; font-size: .8rem; font-weight: 400; }
+.cur-photos img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; }
+.ai-btn { margin-top: 10px; background: linear-gradient(135deg, #5066b3, #7b4fc4); border-color: transparent; }
+.hint { display: block; color: var(--muted); font-size: .8rem; margin-top: 4px; }
+.sc-notes { font-weight: 700; color: var(--ink); white-space: pre-line; }
+[hidden] { display: none !important; }
+.modal .sc-price { font-size: 1.4rem; font-weight: 700; color: var(--blue); }
+.modal .sc-meta { font-size: .85rem; color: var(--muted); }
+.method input[type=radio] { width: auto; }
+.form .check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+.form .check input, .form input[type=checkbox] { width: auto; }
+.ai-body .pill { justify-self: start; }
