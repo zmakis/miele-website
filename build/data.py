@@ -24,46 +24,66 @@ TOWNS = [
 
 # ---------------------------------------------------------------- transmitters
 SITES = {
-    "cn":       ("CN Tower, Toronto", 43.6426, -79.3871),
-    "hamilton": ("CHCH tower, Hamilton", 43.3033, -79.9619),
-    "fonthill": ("Fonthill", 43.040, -79.282),
-    "grand":    ("Grand Island, NY", 43.030, -78.950),
-    "colden":   ("Colden, NY", 42.657, -78.626),
-    "bennington": ("Bennington, NY", 42.850, -78.400),
-    "springville": ("Springville, NY", 42.510, -78.670),
+    "cn":         ("CN Tower, Toronto", 43.6426, -79.3871),
+    "hamilton":   ("Hamilton escarpment", 43.3033, -79.9619),
+    "fonthill":   ("Fonthill", 43.040, -79.282),
+    "grand":      ("Grand Island, NY", 43.030, -78.925),
+    "southwales": ("South Wales, NY", 42.718, -78.563),
+    "colden":     ("Colden, NY", 42.657, -78.626),
+    "bennington": ("Cowlesville / Bennington, NY", 42.860, -78.430),
+    "springville": ("Springville, NY", 42.568, -78.723),
 }
 
+# Sub-channel line-ups from RabbitEars.info signal scans of the Buffalo / Toronto
+# market (mostly July 2026; WNYB July 2025). Check again from time to time:
+# stations change their sub-channels every year or two.
+#
 # virtual channel, call sign, network, site, power factor (1 = full power;
-# lower = weaker signal, so it behaves as if further away)
+# lower = weaker signal, so it behaves as if further away), sub-channels
 STATIONS = [
-    # Toronto
-    ("5.1",  "CBLT",  "CBC Television",        "cn", 1.0),
-    ("9.1",  "CFTO",  "CTV",                   "cn", 0.75),
-    ("19.1", "CICA",  "TVO",                   "cn", 1.0),
-    ("25.1", "CBLFT", "ICI Radio-Canada Télé", "cn", 1.0),
-    ("40.1", "CJMT",  "OMNI.2",                "cn", 0.7),
-    ("41.1", "CIII",  "Global",                "cn", 1.0),
-    ("47.1", "CFMT",  "OMNI.1",                "cn", 0.7),
-    ("57.1", "CITY",  "Citytv",                "cn", 0.85),
+    # Toronto (Canadian stations broadcast one channel each)
+    ("5.1",  "CBLT",  "CBC Television",        "cn", 1.0,  []),
+    ("9.1",  "CFTO",  "CTV",                   "cn", 0.75, []),
+    ("19.1", "CICA",  "TVO",                   "cn", 1.0,  []),
+    ("25.1", "CBLFT", "ICI Radio-Canada Télé", "cn", 1.0,  []),
+    ("40.1", "CJMT",  "OMNI.2",                "cn", 0.7,  []),
+    ("41.1", "CIII",  "Global",                "cn", 1.0,  []),
+    ("47.1", "CFMT",  "OMNI.1",                "cn", 0.7,  []),
+    ("57.1", "CITY",  "Citytv",                "cn", 0.85, []),
     # Hamilton
-    ("11.1", "CHCH",  "CHCH",                  "hamilton", 1.0),
-    ("14.1", "CITS",  "Yes TV",                "hamilton", 0.8),
+    ("11.1", "CHCH",  "CHCH",                  "hamilton", 1.0, []),
+    ("14.1", "CITS",  "Yes TV",                "hamilton", 0.8, []),
+    ("35.1", "CHCJ",  "CTV 2",                 "hamilton", 0.8, []),
     # Niagara
-    ("42.1", "CKVP",  "CTV 2",                 "fonthill", 0.6),
+    ("42.1", "CKVP",  "CTV 2",                 "fonthill", 0.5, []),
     # Buffalo
-    ("2.1",  "WGRZ",  "NBC",                   "grand", 1.0),
-    ("4.1",  "WIVB",  "CBS",                   "colden", 1.0),
-    ("7.1",  "WKBW",  "ABC",                   "colden", 1.0),
-    ("17.1", "WNED",  "PBS",                   "grand", 0.85),
-    ("23.1", "WNLO",  "The CW",                "colden", 1.0),
-    ("29.1", "WUTV",  "FOX",                   "grand", 1.0),
-    ("49.1", "WNYO",  "MyNetworkTV",           "grand", 0.8),
-    ("51.1", "WPXJ",  "ION",                   "bennington", 0.9),
-    ("67.1", "WBBZ",  "MeTV",                  "springville", 0.6),
+    ("2.1",  "WGRZ",  "NBC",                   "southwales", 1.0,
+        [("2.2", "Antenna TV"), ("2.3", "True Crime Network"), ("2.4", "Quest"), ("2.5", "Oxygen"), ("49.3", "Comet")]),
+    ("4.1",  "WIVB",  "CBS",                   "colden", 1.0,
+        [("4.2", "Cozi TV")]),
+    ("23.1", "WNLO",  "The CW",                "colden", 1.0,
+        [("23.2", "Rewind TV")]),
+    ("7.1",  "WKBW",  "ABC",                   "colden", 1.0,
+        [("7.2", "Bounce TV"), ("7.3", "Grit"), ("7.4", "ION Mystery"), ("7.5", "HSN"), ("7.6", "MovieSphere Gold"), ("49.2", "The Nest")]),
+    ("17.1", "WNED",  "PBS",                   "grand", 0.85,
+        [("17.2", "Create"), ("17.3", "PBS Kids")]),
+    ("29.1", "WUTV",  "FOX",                   "grand", 1.0,
+        [("29.2", "Roar"), ("29.3", "Charge!"), ("49.1", "MyNetworkTV")]),
+    ("51.1", "WPXJ",  "ION",                   "bennington", 0.9,
+        [("51.2", "Court TV"), ("51.3", "Defy TV"), ("51.4", "Laff"), ("51.5", "ION Plus"), ("51.6", "Busted"),
+         ("51.7", "Game Show Central"), ("51.8", "QVC"), ("51.9", "Shop LC")]),
+    ("67.1", "WBBZ",  "MeTV",                  "springville", 0.6,
+        [("67.2", "Heroes & Icons"), ("67.3", "Story Television"), ("67.4", "Daystar"), ("67.5", "Dabl"),
+         ("67.6", "Start TV"), ("67.7", "Catchy Comedy"), ("67.8", "Movies!")]),
+    ("26.1", "WNYB",  "TCT",                   "grand", 0.45,
+        [("26.2", "Sonlife"), ("26.3", "MeTV Toons"), ("26.4", "getTV"), ("26.5", "Shop LC"), ("26.6", "Buzzr"),
+         ("26.7", "Infomercials"), ("26.8", "Infomercials"), ("26.9", "West")]),
 ]
 
+TOTAL_CHANNELS = sum(1 + len(st[5]) for st in STATIONS)
+
 REGION = {"cn": "Toronto", "hamilton": "Hamilton", "fonthill": "Niagara",
-          "grand": "Buffalo", "colden": "Buffalo", "bennington": "Buffalo",
+          "grand": "Buffalo", "southwales": "Buffalo", "colden": "Buffalo", "bennington": "Buffalo",
           "springville": "Buffalo"}
 
 
@@ -110,7 +130,7 @@ RATING_TEXT = {
 
 def town_report(lat, lon):
     rows = []
-    for vc, call, net, site, power in STATIONS:
+    for vc, call, net, site, power, subs in STATIONS:
         _, slat, slon = SITES[site]
         d = distance_km(lat, lon, slat, slon)
         eff = d / (power ** 0.5)
@@ -119,16 +139,27 @@ def town_report(lat, lon):
             "ch": vc, "call": call, "net": net, "region": REGION[site],
             "km": round(d), "dir": compass(b), "deg": round(b),
             "rating": rating(eff),
+            "subs": [{"ch": c, "net": n} for c, n in subs],
         })
     return rows
+
+
+def channel_count(rows, ratings=("strong", "good")):
+    """Channels (main + sub-channels) from stations with one of these ratings."""
+    return sum(1 + len(r["subs"]) for r in rows if r["rating"] in ratings)
 
 
 def region_summary(rows):
     out = {}
     for r in rows:
-        g = out.setdefault(r["region"], {"km": [], "dir": r["dir"], "deg": r["deg"]})
+        g = out.setdefault(r["region"], {"km": [], "x": 0.0, "y": 0.0})
         g["km"].append(r["km"])
+        g["x"] += math.sin(math.radians(r["deg"]))
+        g["y"] += math.cos(math.radians(r["deg"]))
     for g in out.values():
+        deg = (math.degrees(math.atan2(g.pop("x"), g.pop("y"))) + 360) % 360
+        g["deg"] = round(deg)
+        g["dir"] = compass(deg)
         g["km"] = round(sum(g["km"]) / len(g["km"]))
     return out
 
@@ -182,7 +213,7 @@ FAQ = [
      "for free in HD, and any modern TV with a built-in digital tuner can receive them."),
     ("How many channels can I get in Niagara?",
      "Niagara is one of the best spots in Canada for antenna TV. Most homes can receive stations from "
-     "Toronto, Hamilton and Buffalo, often 20 or more main channels plus extra sub-channels. Try our "
+     "Toronto, Hamilton and Buffalo: about 60 channels in all when you count the extra sub-channels (2.2, 7.3 and so on), most of them free in Niagara with the right antenna. Try our "
      "<a href=\"#channels\">channel finder</a> for your town, or call us for a free signal check."),
     ("Do I need a special \"HD antenna\"?",
      "Any good outdoor antenna can receive HD broadcasts, but the right size and type for your "

@@ -2,12 +2,12 @@
 import json, os, html
 HERE = os.path.dirname(os.path.abspath(__file__))
 from datetime import date
-from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, region_summary, RATING_TEXT
+from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, region_summary, RATING_TEXT, channel_count, TOTAL_CHANNELS
 
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "5"
+VER = "6"
 # Christmas hat + holiday banner on the home page. Shown Dec 1 - Jan 7 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -259,7 +259,7 @@ def build_home():
       <ul>
         <li><strong data-count="1993" data-plain="1">1993</strong><span>family-run since</span></li>
         <li><strong data-count="{date.today().year - 1993}" data-suffix="+" data-years="1">{date.today().year - 1993}+</strong><span>years of experience</span></li>
-        <li><strong data-count="20" data-suffix="+">20+</strong><span>free TV stations in reach</span></li>
+        <li><strong data-count="60" data-suffix="+">60+</strong><span>free TV channels in reach</span></li>
         <li><strong data-count="{len(TOWNS)}">{len(TOWNS)}</strong><span>Niagara communities served</span></li>
       </ul>
     </div>
@@ -322,7 +322,7 @@ def build_home():
   <section class="section" id="channels">
     <div class="container">
       <h2>which channels can you get?</h2>
-      <p class="lead">Niagara sits between Toronto, Hamilton and Buffalo, which makes it one of the best places in Canada for free antenna TV. Pick your town to see which stations you can expect and which way to point your antenna.</p>
+      <p class="lead">Niagara sits between Toronto, Hamilton and Buffalo, which makes it one of the best places in Canada for free antenna TV. Pick your town to see which of the {TOTAL_CHANNELS} channels and sub-channels you can expect, and which way to point your antenna.</p>
       <div class="finder reveal" id="finder">
         <div class="finder-controls">
           <label for="town-select">Your town</label>
@@ -484,20 +484,22 @@ def build_towns(reports):
     for slug, name, lat, lon in TOWNS:
         rows = reports[slug]["rows"]
         summ = reports[slug]["summary"]
-        good = [r for r in rows if r["rating"] in ("strong", "good")]
-        possible = [r for r in rows if r["rating"] == "fringe"]
+        good_ch = channel_count(rows)
+        possible_ch = channel_count(rows, ("fringe",))
         tor, buf = summ["Toronto"], summ["Buffalo"]
         groups = "<div>"
         for region in ("Toronto", "Hamilton", "Niagara", "Buffalo"):
             if region == "Buffalo":
                 groups += "</div><div>"
             items = "".join(
-                f'<li><span class="ch-num">{r["ch"]}</span><span class="ch-net">{e(r["net"])}<small>{r["call"]} · {r["km"]} km {r["dir"]}</small></span><span class="pill {r["rating"]}">{RATING_TEXT[r["rating"]]}</span></li>'
+                f'<li><span class="ch-num">{r["ch"]}</span><span class="ch-net">{e(r["net"])}<small>{r["call"]} · {r["km"]} km {r["dir"]}</small></span><span class="pill {r["rating"]}">{RATING_TEXT[r["rating"]]}</span>'
+                + (('<ul class="ch-subs">' + "".join(f'<li><b>{x["ch"]}</b> {e(x["net"])}</li>' for x in r["subs"]) + '</ul>') if r["subs"] else '')
+                + '</li>'
                 for r in rows if r["region"] == region)
             groups += f'<div class="ch-group"><h3>{region}</h3><ul class="ch-list">{items}</ul></div>'
-        if len(good) >= 15:
+        if good_ch >= 45:
             verdict = f"{name} is a great spot for antenna TV"
-        elif len(good) >= 10:
+        elif good_ch >= 25:
             verdict = f"{name} gets plenty of free channels"
         else:
             verdict = f"{name} can get free TV with the right antenna"
@@ -505,8 +507,8 @@ def build_towns(reports):
         services = "".join(f'<li><a href="/services.html#{s}">{e(n)}</a></li>' for s, n, *_ in SERVICES)
         intro = (f"{name} is about {tor['km']} km from the CN Tower in Toronto (to the {tor['dir']}) and about "
                  f"{buf['km']} km from the Buffalo broadcast towers (to the {buf['dir']}). With a properly installed "
-                 f"outdoor antenna, most homes in {name} can expect around {len(good)} stations with a good or strong signal"
-                 + (f", plus {len(possible)} more that are possible with a larger antenna or amplifier." if possible else "."))
+                 f"outdoor antenna, most homes in {name} can expect around {good_ch} free channels (including sub-channels) with a good or strong signal"
+                 + (f", plus about {possible_ch} more that are possible with a larger antenna or amplifier." if possible_ch else "."))
         page = head(f"Antenna & Satellite Installation in {name} | Miele Satellite Antenna",
                     f"HD antenna and satellite installation and repair in {name}. See which Toronto and Buffalo TV channels you can get in {name}. Free quotes: {PHONE}.",
                     f"/areas/{slug}.html") + header() + f'''
@@ -521,7 +523,7 @@ def build_towns(reports):
     <p>{e(intro)}</p>
     <p>Toronto and Buffalo are in different directions from {e(name)}, so to get both we usually recommend a rotor or a two-antenna setup. We will test the signal at your home and recommend the simplest setup that gets you the channels you want.</p>
     <div class="finder" style="margin-top:20px">
-      <p class="ch-total"><strong>{len(good)}</strong> stations with a good or strong signal in {e(name)}</p>
+      <p class="ch-total"><strong>{good_ch}</strong> channels with a good or strong signal in {e(name)} <small>(counting sub-channels like 2.2 and 7.3)</small></p>
       <div class="ch-cols">{groups}</div></div>
       <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Your exact location, hills and trees can change what you receive.</p>
     </div>

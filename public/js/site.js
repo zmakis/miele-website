@@ -98,7 +98,8 @@
     if (!data || !out) return;
     var t = data[slug];
     if (!t) { out.innerHTML = ''; return; }
-    var good = t.rows.filter(function (r) { return r.rating === 'strong' || r.rating === 'good'; }).length;
+    var good = t.rows.filter(function (r) { return r.rating === 'strong' || r.rating === 'good'; })
+      .reduce(function (n, r) { return n + 1 + (r.subs ? r.subs.length : 0); }, 0);
     var html = '<div class="finder-summary">';
     ['Toronto', 'Hamilton', 'Niagara', 'Buffalo'].forEach(function (reg) {
       var s = t.summary[reg];
@@ -106,14 +107,16 @@
         arrow.replace('class="arrow"', 'class="arrow" style="transform:rotate(' + s.deg + 'deg)"') +
         '<small>point ' + s.dir + ' · ~' + s.km + ' km</small></div>';
     });
-    html += '</div><p class="ch-total"><strong>' + good + '</strong> stations with a good or strong signal in ' + esc(t.name) + '</p><div class="ch-cols"><div>';
+    html += '</div><p class="ch-total"><strong>' + good + '</strong> channels with a good or strong signal in ' + esc(t.name) + ' <small>(counting sub-channels like 2.2 and 7.3)</small></p><div class="ch-cols"><div>';
     ['Toronto', 'Hamilton', 'Niagara', 'Buffalo'].forEach(function (reg) {
       if (reg === 'Buffalo') html += '</div><div>';
       var rows = t.rows.filter(function (r) { return r.region === reg; });
       html += '<div class="ch-group"><h3>' + reg + '</h3><ul class="ch-list">';
       rows.forEach(function (r) {
         html += '<li><span class="ch-num">' + r.ch + '</span><span class="ch-net">' + esc(r.net) +
-          '<small>' + r.call + ' · ' + r.km + ' km ' + r.dir + '</small></span><span class="pill ' + r.rating + '">' + LABEL[r.rating] + '</span></li>';
+          '<small>' + r.call + ' · ' + r.km + ' km ' + r.dir + '</small></span><span class="pill ' + r.rating + '">' + LABEL[r.rating] + '</span>' +
+          (r.subs && r.subs.length ? '<ul class="ch-subs">' + r.subs.map(function (x) { return '<li><b>' + x.ch + '</b> ' + esc(x.net) + '</li>'; }).join('') + '</ul>' : '') +
+          '</li>';
       });
       html += '</ul></div>';
     });

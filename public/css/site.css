@@ -366,3 +366,14 @@ body { padding-bottom: 72px; }
 .holiday-off .holiday-only { display: none !important; }
 @media (min-width: 960px) { .santa-hat { width: 40px; left: -11px; top: -17px; } }
 @media (prefers-reduced-motion: reduce) { .holiday-banner .snow { animation: none; } }
+
+/* Sub-channels under each station (Dec 2026) */
+.ch-list > li { grid-template-areas: "num net pill" "subs subs subs"; }
+.ch-list > li > .ch-num { grid-area: num; }
+.ch-list > li > .ch-net { grid-area: net; }
+.ch-list > li > .pill { grid-area: pill; }
+.ch-subs { grid-area: subs; list-style: none; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-subs li { background: var(--bg-soft); border-radius: 6px; padding: 3px 8px; font-size: .78rem; color: #4b5260; }
+.ch-subs b { color: var(--blue); margin-right: 3px; }
+.ch-total small { color: var(--muted); font-size: .8rem; }
+.ch-list .ch-subs li { display: inline-block; grid-template-columns: none; border: 0; border-radius: 6px; padding: 3px 8px; gap: 0; }
