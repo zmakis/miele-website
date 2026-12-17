@@ -30,7 +30,7 @@
     $('m-qty').value = 1;
     $('m-deliv-opt').hidden = !data.delivery;
     $('m-deliv-text').textContent = '+' + (window.SHOP_DELIVERY_FEE_TEXT || '');
-    form.elements['method'].value = 'pickup';
+    form.elements['method'].value = data.delivery ? 'delivery' : 'pickup';
     status.className = 'form-status'; status.textContent = '';
     form.hidden = false;
     total();

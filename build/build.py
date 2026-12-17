@@ -15,7 +15,7 @@ TEL = "tel:+19056841900"
 EMAIL = "info@mielesatelliteantenna.com"
 FACEBOOK = "https://www.facebook.com/Miele-Satellite-Antenna-439481069583224/"
 X_URL = "https://x.com/MieleSatellites"
-GOOGLE_REVIEWS = "https://www.google.com/maps/search/?api=1&query=Miele+Satellite+%26+Antenna+113+Queenston+St+St.+Catharines"
+GOOGLE_REVIEWS = "https://www.google.com/maps/search/?api=1&query=Miele+Satellite+Antenna+St.+Catharines"
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
 ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>'
@@ -102,7 +102,7 @@ def footer():
     <div class="footer-grid">
       <div>
         <h3 class="brand-title">Miele Satellite Antenna</h3>
-        <p>113 Queenston St, St. Catharines, ON L2R 2Z5, Canada<br>
+        <p>St. Catharines &amp; the whole Niagara Region, Ontario<br>
         T.: <a href="{TEL}">+1 {PHONE}</a><br>
         <a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <div class="social">
@@ -195,7 +195,7 @@ def contact_info():
     return f'''<ul class="contact-info">
             <li>{ICON_PHONE}<div>Phone<br><a href="{TEL}">+1 {PHONE}</a></div></li>
             <li>{ICON_MAIL}<div>Email<br><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
-            <li>{ICON_PIN}<div>Address<br><a href="https://www.google.com/maps/search/?api=1&amp;query=113+Queenston+St,+St.+Catharines,+ON+L2R+2Z5" target="_blank" rel="noopener">113 Queenston St, St. Catharines, ON L2R 2Z5</a></div></li>
+            <li>{ICON_PIN}<div>Service area<br><strong>St. Catharines &amp; the whole Niagara Region</strong></div></li>
           </ul>'''
 
 
@@ -219,9 +219,8 @@ def build_home():
         "name": "Miele Satellite Antenna", "url": DOMAIN + "/",
         "telephone": "+1-905-684-1900", "email": EMAIL, "foundingDate": "1993",
         "image": DOMAIN + "/images/satellite-13.jpg",
-        "address": {"@type": "PostalAddress", "streetAddress": "113 Queenston St",
-                    "addressLocality": "St. Catharines", "addressRegion": "ON",
-                    "postalCode": "L2R 2Z5", "addressCountry": "CA"},
+        "address": {"@type": "PostalAddress", "addressLocality": "St. Catharines",
+                    "addressRegion": "ON", "addressCountry": "CA"},
         "areaServed": [n for _, n, *_ in TOWNS],
         "sameAs": [FACEBOOK, X_URL],
     }
@@ -434,8 +433,8 @@ def build_home():
       <div class="contact-grid">
         <div>
           {contact_info()}
-          <iframe class="map" title="Map: 113 Queenston St, St. Catharines" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=113+Queenston+St,+St.+Catharines,+ON+L2R+2Z5&amp;output=embed"></iframe>
+          <iframe class="map" title="Map: our service area, the Niagara Region" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Niagara+Region,+Ontario&amp;z=9&amp;output=embed"></iframe>
         </div>
         {quote_form()}
       </div>
@@ -581,13 +580,13 @@ sort($cats);
   <section class="page-head"><div class="container">
     <div class="crumbs"><a href="/">Home</a> / Parts store</div>
     <h1>Parts store</h1>
-    <p>Antennas, mounts, cable and more. Reserve online and pay when you pick it up, or have it delivered.</p>
+    <p>Antennas, mounts, cable and more. Reserve online and we deliver it to you, or pick it up by appointment. Pay in person.</p>
   </div></section>
   <section class="section" style="padding-top:28px"><div class="container">
     <div class="shop-info">
-      <div><strong>Reserve online</strong>No payment online. Pay at pickup or on delivery.</div>
+      <div><strong>Reserve online</strong>No payment online. Pay on delivery or at pickup.</div>
+      <div><strong>Delivery</strong><?= $settings['delivery_enabled'] ? 'We deliver anywhere in the ' . h($settings['delivery_area']) . ' for ' . shop_money($settings['delivery_fee']) . '.' : 'Pickup only for now.' ?></div>
       <div><strong>Pickup</strong><?= h($settings['pickup_note']) ?></div>
-      <div><strong>Delivery</strong><?= $settings['delivery_enabled'] ? 'Anywhere in the ' . h($settings['delivery_area']) . ' for ' . shop_money($settings['delivery_fee']) . '.' : 'Pickup only for now.' ?></div>
     </div>
 <?php if (!$all): ?>
     <div class="shop-empty"><p><strong>New items are coming soon.</strong><br>Looking for something specific? Call <a href="{TEL}">{PHONE}</a>, we probably have it.</p></div>
@@ -629,8 +628,8 @@ sort($cats);
       <input type="hidden" name="item" id="m-item">
       <input type="hidden" name="ts" id="m-ts">
       <div class="method" id="m-method">
-        <label><input type="radio" name="method" value="pickup" checked>Pickup<small>St. Catharines, free</small></label>
         <label id="m-deliv-opt"><input type="radio" name="method" value="delivery">Delivery<small id="m-deliv-text"></small></label>
+        <label><input type="radio" name="method" value="pickup">Pickup<small>By appointment, free</small></label>
       </div>
       <div id="m-addr-wrap" hidden><label for="m-addr">Delivery address <span class="req">*</span></label><input id="m-addr" name="address" autocomplete="street-address" maxlength="200"></div>
       <div class="form-row">
@@ -643,7 +642,7 @@ sort($cats);
       </div>
       <div><label for="m-note">Note</label><textarea id="m-note" name="note" rows="2" maxlength="1000" placeholder="Best time to call, questions..."></textarea></div>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="total-line">Total: <strong id="m-total"></strong> <small>(pay at pickup / on delivery)</small></p>
+      <p class="total-line">Total: <strong id="m-total"></strong> <small>(pay on delivery / at pickup)</small></p>
       <div class="form-status" id="m-status" role="status" aria-live="polite"></div>
       <button class="btn" type="submit" style="width:100%">Reserve</button>
     </form>

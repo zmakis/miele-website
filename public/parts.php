@@ -64,13 +64,13 @@ sort($cats);
   <section class="page-head"><div class="container">
     <div class="crumbs"><a href="/">Home</a> / Parts store</div>
     <h1>Parts store</h1>
-    <p>Antennas, mounts, cable and more. Reserve online and pay when you pick it up, or have it delivered.</p>
+    <p>Antennas, mounts, cable and more. Reserve online and we deliver it to you, or pick it up by appointment. Pay in person.</p>
   </div></section>
   <section class="section" style="padding-top:28px"><div class="container">
     <div class="shop-info">
-      <div><strong>Reserve online</strong>No payment online. Pay at pickup or on delivery.</div>
+      <div><strong>Reserve online</strong>No payment online. Pay on delivery or at pickup.</div>
+      <div><strong>Delivery</strong><?= $settings['delivery_enabled'] ? 'We deliver anywhere in the ' . h($settings['delivery_area']) . ' for ' . shop_money($settings['delivery_fee']) . '.' : 'Pickup only for now.' ?></div>
       <div><strong>Pickup</strong><?= h($settings['pickup_note']) ?></div>
-      <div><strong>Delivery</strong><?= $settings['delivery_enabled'] ? 'Anywhere in the ' . h($settings['delivery_area']) . ' for ' . shop_money($settings['delivery_fee']) . '.' : 'Pickup only for now.' ?></div>
     </div>
 <?php if (!$all): ?>
     <div class="shop-empty"><p><strong>New items are coming soon.</strong><br>Looking for something specific? Call <a href="tel:+19056841900">905-684-1900</a>, we probably have it.</p></div>
@@ -112,8 +112,8 @@ sort($cats);
       <input type="hidden" name="item" id="m-item">
       <input type="hidden" name="ts" id="m-ts">
       <div class="method" id="m-method">
-        <label><input type="radio" name="method" value="pickup" checked>Pickup<small>St. Catharines, free</small></label>
         <label id="m-deliv-opt"><input type="radio" name="method" value="delivery">Delivery<small id="m-deliv-text"></small></label>
+        <label><input type="radio" name="method" value="pickup">Pickup<small>By appointment, free</small></label>
       </div>
       <div id="m-addr-wrap" hidden><label for="m-addr">Delivery address <span class="req">*</span></label><input id="m-addr" name="address" autocomplete="street-address" maxlength="200"></div>
       <div class="form-row">
@@ -126,7 +126,7 @@ sort($cats);
       </div>
       <div><label for="m-note">Note</label><textarea id="m-note" name="note" rows="2" maxlength="1000" placeholder="Best time to call, questions..."></textarea></div>
       <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="total-line">Total: <strong id="m-total"></strong> <small>(pay at pickup / on delivery)</small></p>
+      <p class="total-line">Total: <strong id="m-total"></strong> <small>(pay on delivery / at pickup)</small></p>
       <div class="form-status" id="m-status" role="status" aria-live="polite"></div>
       <button class="btn" type="submit" style="width:100%">Reserve</button>
     </form>
@@ -138,7 +138,7 @@ sort($cats);
     <div class="footer-grid">
       <div>
         <h3 class="brand-title">Miele Satellite Antenna</h3>
-        <p>113 Queenston St, St. Catharines, ON L2R 2Z5, Canada<br>
+        <p>St. Catharines &amp; the whole Niagara Region, Ontario<br>
         T.: <a href="tel:+19056841900">+1 905-684-1900</a><br>
         <a href="mailto:info@mielesatelliteantenna.com">info@mielesatelliteantenna.com</a></p>
         <div class="social">

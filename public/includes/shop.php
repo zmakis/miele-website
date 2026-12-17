@@ -11,7 +11,7 @@
 const SHOP_TO_EMAIL   = 'info@mielesatelliteantenna.com';
 const SHOP_FROM_EMAIL = 'info@mielesatelliteantenna.com';
 const SHOP_PHONE      = '905-684-1900';
-const SHOP_PICKUP     = '113 Queenston St, St. Catharines';
+const SHOP_PICKUP     = 'by appointment in St. Catharines';
 const SHOP_SITE       = 'https://www.mielesatelliteantenna.com';
 
 function shop_root()      { return rtrim($_SERVER['DOCUMENT_ROOT'], '/'); }
@@ -47,7 +47,7 @@ function shop_settings() {
         'delivery_enabled' => true,
         'delivery_fee'     => '25',
         'delivery_area'    => 'Niagara Region',
-        'pickup_note'      => 'Pick up at ' . SHOP_PICKUP . '. Please call ahead.',
+        'pickup_note'      => 'By appointment only. Call or text to arrange a time; we send the address when it is confirmed.',
     ], shop_read_json('settings.json', []));
 }
 
@@ -110,10 +110,10 @@ function shop_listing_text($it, $settings) {
     $lines[] = 'Condition: ' . $it['condition'];
     if ((int) $it['qty'] > 1) $lines[] = 'Quantity available: ' . (int) $it['qty'];
     $lines[] = '';
-    $lines[] = 'Pickup: ' . SHOP_PICKUP . '.';
-    if (!empty($settings['delivery_enabled'])) {
-        $lines[] = 'Delivery available in the ' . $settings['delivery_area'] . ' for ' . shop_money($settings['delivery_fee']) . '.';
+    if (!empty($settings['delivery_enabled']) && !empty($it['delivery'])) {
+        $lines[] = 'Delivery anywhere in the ' . $settings['delivery_area'] . ' for ' . shop_money($settings['delivery_fee']) . '.';
     }
+    $lines[] = 'Pickup ' . SHOP_PICKUP . ' (call or text first).';
     $lines[] = 'Installation available too - we have been installing antennas and satellites in Niagara since 1993.';
     $lines[] = '';
     $lines[] = 'Call or text ' . SHOP_PHONE . ' or reserve online:';
