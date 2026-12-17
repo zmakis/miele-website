@@ -26,8 +26,8 @@ sort($cats);
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180x180.png">
   <link rel="manifest" href="/assets/manifest.json">
   <link rel="preload" href="/fonts/opensans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=7">
-  <link rel="stylesheet" href="/css/shop.css?v=7">
+  <link rel="stylesheet" href="/css/site.css?v=8">
+  <link rel="stylesheet" href="/css/shop.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -174,7 +174,7 @@ sort($cats);
   <a class="btn outline" href="/#quote">Free quote</a>
 </div>
 
-<script src="/js/shop.js?v=7"></script>
-<script src="/js/site.js?v=7"></script>
+<script src="/js/shop.js?v=8"></script>
+<script src="/js/site.js?v=8"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "7"
+VER = "8"
 # Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -343,7 +343,7 @@ def build_home():
           <select id="town-select">{town_options("st-catharines")}</select>
         </div>
         <div id="finder-out" aria-live="polite"></div>
-        <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Hills, trees and tall buildings can change what you receive. We will check the actual signal at your home for free with professional meters.</p>
+        <p class="finder-note">Tap any channel to see what&#39;s on it. Reception is an estimate, based on distance and direction to each broadcast tower. Hills, trees and tall buildings can change what you receive. We will check the actual signal at your home for free with professional meters.</p>
         <div class="finder-cta">
           <a class="btn" href="#quote">Book a free signal check</a>
           <a class="btn outline" href="{TEL}">{ICON_PHONE} {PHONE}</a>
@@ -507,8 +507,8 @@ def build_towns(reports):
             if region == "Buffalo":
                 groups += "</div><div>"
             items = "".join(
-                f'<li><span class="ch-num">{r["ch"]}</span><span class="ch-net">{e(r["net"])}<small>{r["call"]} · {r["km"]} km {r["dir"]}</small></span><span class="pill {r["rating"]}">{RATING_TEXT[r["rating"]]}</span>'
-                + (('<ul class="ch-subs">' + "".join(f'<li><b>{x["ch"]}</b> {e(x["net"])}</li>' for x in r["subs"]) + '</ul>') if r["subs"] else '')
+                f'<li><span class="ch-num">{r["ch"]}</span><span class="ch-net"><a href="{r["url"]}" target="_blank" rel="noopener" title="What&#39;s on {e(r["net"])}">{e(r["net"])}</a><small>{r["call"]} · {r["km"]} km {r["dir"]}</small></span><span class="pill {r["rating"]}">{RATING_TEXT[r["rating"]]}</span>'
+                + (('<ul class="ch-subs">' + "".join(f'<li><a href="{x["url"]}" target="_blank" rel="noopener" title="What&#39;s on {e(x["net"])}"><b>{x["ch"]}</b> {e(x["net"])}</a></li>' for x in r["subs"]) + '</ul>') if r["subs"] else '')
                 + '</li>'
                 for r in rows if r["region"] == region)
             groups += f'<div class="ch-group"><h3>{region}</h3><ul class="ch-list">{items}</ul></div>'
@@ -540,7 +540,7 @@ def build_towns(reports):
     <div class="finder" style="margin-top:20px">
       <p class="ch-total"><strong>{good_ch}</strong> channels with a good or strong signal in {e(name)} <small>(counting sub-channels like 2.2 and 7.3)</small></p>
       <div class="ch-cols">{groups}</div></div>
-      <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Your exact location, hills and trees can change what you receive.</p>
+      <p class="finder-note">Tap any channel to see what&#39;s on it. Reception is an estimate, based on distance and direction to each broadcast tower. Your exact location, hills and trees can change what you receive.</p>
       <p style="margin:14px 0 0"><a class="btn outline" style="background:#fff;color:var(--blue)" href="{TV_GUIDE}" target="_blank" rel="noopener">{ICON_TV} What's on TV tonight</a></p>
     </div>
     <h2 style="text-transform:none;margin-top:48px">Our services in {e(name)}</h2>

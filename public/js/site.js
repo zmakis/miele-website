@@ -173,9 +173,9 @@
       var rows = t.rows.filter(function (r) { return r.region === reg; });
       html += '<div class="ch-group"><h3>' + reg + '</h3><ul class="ch-list">';
       rows.forEach(function (r) {
-        html += '<li><span class="ch-num">' + r.ch + '</span><span class="ch-net">' + esc(r.net) +
+        html += '<li><span class="ch-num">' + r.ch + '</span><span class="ch-net"><a href="' + esc(r.url) + '" target="_blank" rel="noopener" title="What&#39;s on ' + esc(r.net) + '">' + esc(r.net) + '</a>' +
           '<small>' + r.call + ' · ' + r.km + ' km ' + r.dir + '</small></span><span class="pill ' + r.rating + '">' + LABEL[r.rating] + '</span>' +
-          (r.subs && r.subs.length ? '<ul class="ch-subs">' + r.subs.map(function (x) { return '<li><b>' + x.ch + '</b> ' + esc(x.net) + '</li>'; }).join('') + '</ul>' : '') +
+          (r.subs && r.subs.length ? '<ul class="ch-subs">' + r.subs.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener" title="What&#39;s on ' + esc(x.net) + '"><b>' + x.ch + '</b> ' + esc(x.net) + '</a></li>'; }).join('') + '</ul>' : '') +
           '</li>';
       });
       html += '</ul></div>';

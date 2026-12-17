@@ -402,3 +402,10 @@ body { padding-bottom: 72px; }
 @media (min-width: 640px) { .lights i:nth-child(n+21) { display: block; } .hb-greet strong { font-size: 1.3rem; } }
 @media (prefers-reduced-motion: reduce) { .lights i { animation: none; } }
 .countdown[hidden] { display: none; }
+
+/* Channel names link to "what's on" */
+.ch-net > a { color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px dashed #aab4d6; }
+.ch-net > a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+.ch-subs a { color: #4b5260; text-decoration: none; display: block; }
+.ch-list .ch-subs li:has(a):hover { background: #e3e8f7; }
+.ch-subs a:hover { color: var(--blue); }

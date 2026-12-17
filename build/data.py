@@ -1,6 +1,8 @@
 """Shared data for the Miele site generator: towns, TV stations, services, FAQ."""
 import math
 
+TV_GUIDE = "https://www.ontvtonight.com/ca/guide/listings/StCatharinesNight.html"
+
 # ---------------------------------------------------------------- towns
 TOWNS = [
     # slug, name, lat, lon
@@ -139,7 +141,8 @@ def town_report(lat, lon):
             "ch": vc, "call": call, "net": net, "region": REGION[site],
             "km": round(d), "dir": compass(b), "deg": round(b),
             "rating": rating(eff),
-            "subs": [{"ch": c, "net": n} for c, n in subs],
+            "url": schedule_link(call, net, TV_GUIDE),
+            "subs": [{"ch": c, "net": n, "url": schedule_link("", n, TV_GUIDE)} for c, n in subs],
         })
     return rows
 
@@ -248,3 +251,70 @@ FAQ = [
 DIY_BRANDS = ["Channel Master", "Antennas Direct", "Focus antennas", "EagleStar", "Antennacraft"]
 DIY_PARTS = ["Antennas", "Brackets & wall mounts", "Tripods & masts", "Chimney straps",
              "Coax cable & connectors", "Splitters & amplifiers"]
+
+
+# ---------------------------------------------------------------- "what's on" links per channel
+# Official schedule pages / websites, checked Dec 2026. Channels not listed here
+# fall back to the St. Catharines TV guide (TV_GUIDE in build.py).
+SCHEDULE_LINKS = {
+    # Buffalo main stations
+    "WGRZ:NBC": "https://www.wgrz.com/",
+    "WIVB:CBS": "https://www.wivb.com/",
+    "WNLO:The CW": "https://www.cwtv.com/",
+    "WKBW:ABC": "https://www.wkbw.com/",
+    "WNED:PBS": "https://www.wned.org/",
+    "WUTV:FOX": "https://wutv29.com/",
+    "WPXJ:ION": "https://iontelevision.com/schedule",
+    "WBBZ:MeTV": "https://www.wbbz.tv/",
+    "WNYB:TCT": "https://www.tct.tv/",
+    # Canadian stations
+    "CBLT:CBC Television": "https://www.cbc.ca/programguide",
+    "CFTO:CTV": "https://www.ctv.ca/",
+    "CICA:TVO": "https://www.tvo.org/",
+    "CBLFT:ICI Radio-Canada Télé": "https://ici.radio-canada.ca/tele",
+    "CJMT:OMNI.2": "https://www.omnitv.ca/",
+    "CIII:Global": "https://www.globaltv.com/",
+    "CFMT:OMNI.1": "https://www.omnitv.ca/",
+    "CITY:Citytv": "https://www.citytv.com/",
+    "CHCH:CHCH": "https://www.chch.com/",
+    "CITS:Yes TV": "https://www.yestv.com/",
+    "CHCJ:CTV 2": "https://www.ctv.ca/",
+    "CKVP:CTV 2": "https://www.ctv.ca/",
+    # Sub-channel networks
+    "Antenna TV": "https://www.antennatv.tv/",
+    "True Crime Network": "https://www.truecrimenetworktv.com/",
+    "Quest": "https://www.questtv.com/",
+    "Oxygen": "https://www.oxygen.com/",
+    "Comet": "https://www.comettv.com/",
+    "Cozi TV": "https://www.cozitv.com/",
+    "Rewind TV": "https://www.rewindtv.com/",
+    "Bounce TV": "https://www.bouncetv.com/schedule/",
+    "Grit": "https://www.grittv.com/",
+    "ION Mystery": "https://ionmystery.com/#schedule",
+    "HSN": "https://www.hsn.com/",
+    "MovieSphere Gold": "https://moviespheregold.com/",
+    "The Nest": "https://watchthenest.com/",
+    "Create": "https://www.wned.org/",
+    "PBS Kids": "https://pbskids.org/",
+    "Roar": "https://www.watchroar.com/",
+    "Charge!": "https://www.watchcharge.com/",
+    "Court TV": "https://www.courttv.com/",
+    "ION Plus": "https://ionplustv.com/schedule",
+    "Game Show Central": "https://gameshowcentral.com/",
+    "QVC": "https://www.qvc.com/",
+    "Shop LC": "https://www.shoplc.com/",
+    "Heroes & Icons": "https://www.heroesandicons.com/",
+    "Story Television": "https://www.storytelevision.com/",
+    "Daystar": "https://www.daystar.com/",
+    "Dabl": "https://www.dabl.com/",
+    "Start TV": "https://www.starttv.com/",
+    "Catchy Comedy": "https://www.catchycomedy.com/",
+    "Movies!": "https://www.moviestvnetwork.com/",
+    "MeTV Toons": "https://www.metvtoons.com/",
+    "getTV": "https://www.gettv.com/",
+    "Buzzr": "https://www.buzzrplay.com/",
+}
+
+
+def schedule_link(call, net, fallback):
+    return SCHEDULE_LINKS.get(f"{call}:{net}") or SCHEDULE_LINKS.get(net) or fallback
