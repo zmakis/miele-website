@@ -50,6 +50,15 @@ if (empty($_SESSION['ok']) && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_P
     }
 }
 
+// Option B: the folder is protected with cPanel "Directory Privacy" (the web server checks the password).
+// Only REMOTE_USER / REDIRECT_REMOTE_USER: set by Apache after it checked the password. Never PHP_AUTH_USER (a visitor can send that).
+$serverUser = $_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? '';
+if ($serverUser !== '' && empty($_SESSION['ok'])) {
+    session_regenerate_id(true);
+    $_SESSION['ok'] = true;
+    $_SESSION['csrf'] = bin2hex(random_bytes(16));
+}
+
 $loggedIn = !empty($_SESSION['ok']);
 
 // ------------------------------------------------------------ actions
@@ -159,7 +168,7 @@ $aiReady = is_readable(shop_data_dir() . '/anthropic.key');
 <header class="admin-top">
   <div class="container">
     <a href="./"><strong>Miele parts store</strong> &middot; owner</a>
-    <?php if ($loggedIn): ?><span><a href="/parts.php" target="_blank">View store</a> &nbsp; <a href="?logout=1">Log out</a></span><?php endif; ?>
+    <?php if ($loggedIn): ?><span><a href="/parts.php" target="_blank">View store</a><?php if ($serverUser === ''): ?> &nbsp; <a href="?logout=1">Log out</a><?php endif; ?></span><?php endif; ?>
   </div>
 </header>
 <main class="container admin-main">
@@ -171,7 +180,7 @@ $aiReady = is_readable(shop_data_dir() . '/anthropic.key');
   <form method="post" class="form admin-card login-card">
     <h1>Log in</h1>
     <?php if ($hash === ''): ?>
-      <p>The store password hasn't been set yet. It is set once from cPanel &rarr; Terminal.</p>
+      <p>The store password hasn't been set yet. Set it once in cPanel: Terminal, or Directory Privacy on the shop-admin folder.</p>
     <?php else: ?>
       <div><label for="pw">Password</label><input id="pw" type="password" name="password" autocomplete="current-password" required autofocus></div>
       <button class="btn" type="submit">Log in</button>
