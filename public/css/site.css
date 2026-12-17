@@ -415,3 +415,16 @@ body { padding-bottom: 72px; }
 .tvguide-link { display: inline-block; font-size: .78rem; font-weight: 700; color: #fff; background: var(--blue); text-decoration: none; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .tvguide-link:hover { background: #3d5299; }
 .brand-wrap { padding-top: 6px; }
+
+/* Home page photo (changes weekly, see site.js) */
+.hero { min-height: 88vh; background: #160e1c; }
+.hero-art { position: absolute; inset: 0; background: #160e1c center/cover no-repeat; }
+.hero::after { background: linear-gradient(90deg, rgba(20,12,30,.78) 0%, rgba(20,12,30,.45) 45%, rgba(20,12,30,0) 72%); }
+.hero-tagline { font-size: 1rem !important; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffd27a; margin: -4px 0 14px !important; }
+@media (max-width: 700px) {
+  .hero { display: block; min-height: 0; }
+  .hero-art { bottom: auto; height: 300px; background-size: auto 300px !important; }
+  .hero::after { inset: 0 0 auto 0; height: 300px; background: linear-gradient(180deg, rgba(22,14,28,0) 55%, #160e1c 100%); }
+  .hero .container { padding-top: 270px; }
+  .hero-logo { display: none; }
+}

@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "9"
+VER = "10"
 # Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -252,7 +252,7 @@ def build_home():
 <main id="main">
 
   <section class="hero" id="home">
-    <div class="hero-slides" aria-hidden="true"><div></div><div></div><div></div></div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
     <canvas class="snowfall holiday-only" id="snowfall" aria-hidden="true"></canvas>
     <div class="container">
       <img class="hero-logo" src="/images/logo-icon-white.png" alt="" width="90" height="70">
@@ -263,6 +263,7 @@ def build_home():
         <li>{ICON_CHECK} Free quotes</li>
       </ul>
       <h1>Free HD TV,<strong>installed right.</strong></h1>
+      <p class="hero-tagline">Reliable. No monthly bill. Built for Niagara weather.</p>
       <p>Antenna and satellite installation, repair and parts for St. Catharines and the whole Niagara Region. Cut the cable bill and watch Toronto, Hamilton and Buffalo channels for free.</p>
       <div class="hero-actions">
         <a class="btn" href="{TEL}">{ICON_PHONE} Call {PHONE}</a>

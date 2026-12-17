@@ -24,6 +24,18 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
   }
 
+  // ---------- Home page photo: a different one each week (cycles through 5)
+  (function () {
+    var el = document.getElementById('hero-art');
+    if (!el) return;
+    var pics = [['hero-1.jpg', '72% center'], ['hero-2.jpg', '60% center'], ['hero-3.jpg', '65% center'],
+                ['hero-4.jpg', '80% center'], ['hero-5.jpg', '60% center']];
+    var d = new Date(), week = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 604800000);
+    var p = pics[week % pics.length];
+    el.style.backgroundImage = 'url("/images/' + p[0] + '")';
+    el.style.backgroundPosition = p[1];
+  })();
+
   // ---------- Holiday decorations: Dec 1 - Jan 6 (gone from Jan 7)
   (function () {
     var now = new Date(), m = now.getMonth(), day = now.getDate();
