@@ -15,6 +15,7 @@ TEL = "tel:+19056841900"
 EMAIL = "info@mielesatelliteantenna.com"
 FACEBOOK = "https://www.facebook.com/Miele-Satellite-Antenna-439481069583224/"
 X_URL = "https://x.com/MieleSatellites"
+TV_GUIDE = "https://www.ontvtonight.com/ca/guide/listings/StCatharinesNight.html"
 GOOGLE_REVIEWS = "https://www.google.com/maps/search/?api=1&query=Miele+Satellite+Antenna+St.+Catharines"
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
@@ -22,6 +23,7 @@ ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 
 ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>'
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.1c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg>'
+ICON_TV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-7.6l3.3-3.3-.7-.7L12 6 8 2l-.7.7L10.6 6H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 13H3V8h18z"/></svg>'
 ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>'
 
 e = html.escape
@@ -128,6 +130,7 @@ def footer():
           <li><a href="/parts.php">parts store</a></li>
           <li><a href="/#channels">channel finder</a></li>
           <li><a href="/#savings">savings calculator</a></li>
+          <li><a href="{TV_GUIDE}" target="_blank" rel="noopener">tv guide (on tv tonight)</a></li>
           <li><a href="/#faq">faq</a></li>
           <li><a href="/#quote">free quote</a></li>
           <li><a href="/privacy-policy.html">privacy policy</a></li>
@@ -344,6 +347,7 @@ def build_home():
         <div class="finder-cta">
           <a class="btn" href="#quote">Book a free signal check</a>
           <a class="btn outline" href="{TEL}">{ICON_PHONE} {PHONE}</a>
+          <a class="btn outline" href="{TV_GUIDE}" target="_blank" rel="noopener">{ICON_TV} What's on TV tonight</a>
         </div>
       </div>
     </div>
@@ -537,6 +541,7 @@ def build_towns(reports):
       <p class="ch-total"><strong>{good_ch}</strong> channels with a good or strong signal in {e(name)} <small>(counting sub-channels like 2.2 and 7.3)</small></p>
       <div class="ch-cols">{groups}</div></div>
       <p class="finder-note">Estimates only, based on distance and direction to each broadcast tower. Your exact location, hills and trees can change what you receive.</p>
+      <p style="margin:14px 0 0"><a class="btn outline" style="background:#fff;color:var(--blue)" href="{TV_GUIDE}" target="_blank" rel="noopener">{ICON_TV} What's on TV tonight</a></p>
     </div>
     <h2 style="text-transform:none;margin-top:48px">Our services in {e(name)}</h2>
     <ul class="area-links">{services}</ul>
