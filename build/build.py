@@ -7,8 +7,8 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "6"
-# Christmas hat + holiday banner on the home page. Shown Dec 1 - Jan 7 only (see site.js).
+VER = "7"
+# Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
 TEL = "tel:+19056841900"
@@ -65,11 +65,21 @@ def header(home=False):
     links.insert(2, ("parts", "/parts.php"))
     items = "\n".join(f'        <li><a href="{h if h.startswith('/') else p + h}">{t}</a></li>' for t, h in links)
     hat = '<img class="santa-hat holiday-only" src="/images/santa-hat.svg" alt="" width="40" height="33">' if (home and HOLIDAY) else ""
-    banner = ('''<div class="holiday-banner holiday-only" role="note"><div class="container">
-  <span class="snow" aria-hidden="true">&#10052;</span>
-  <strong>Happy Holidays &amp; Merry Christmas</strong> to everybody from the Miele family!
-  <span class="snow" aria-hidden="true">&#10052;</span>
-</div></div>
+    bulbs = "".join('<i></i>' for _ in range(40))
+    banner = (f'''<div class="holiday-banner holiday-only" role="note">
+  <div class="lights" aria-hidden="true">{bulbs}</div>
+  <div class="container">
+    <p class="hb-greet"><span class="snow" aria-hidden="true">&#10052;</span> <strong id="hb-title">Merry Christmas &amp; Happy New Year</strong> <span class="snow" aria-hidden="true">&#10052;</span></p>
+    <p class="hb-sub">from the Miele family to everybody!</p>
+    <div class="countdown" id="countdown" hidden>
+      <span class="cd-label" id="cd-label">Christmas in</span>
+      <span class="cd-box"><b id="cd-d">0</b><small>days</small></span>
+      <span class="cd-box"><b id="cd-h">0</b><small>hrs</small></span>
+      <span class="cd-box"><b id="cd-m">0</b><small>min</small></span>
+      <span class="cd-box"><b id="cd-s">0</b><small>sec</small></span>
+    </div>
+  </div>
+</div>
 ''' if (home and HOLIDAY) else "")
     return banner + f'''<div class="topbar"><div class="container">
   <div><span>Family-run since 1993</span><span>Serving the whole Niagara Region</span></div>
@@ -237,6 +247,7 @@ def build_home():
 
   <section class="hero" id="home">
     <div class="hero-slides" aria-hidden="true"><div></div><div></div><div></div></div>
+    <canvas class="snowfall holiday-only" id="snowfall" aria-hidden="true"></canvas>
     <div class="container">
       <img class="hero-logo" src="/images/logo-icon-white.png" alt="" width="90" height="70">
       <ul class="badges">

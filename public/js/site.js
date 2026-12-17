@@ -19,11 +19,71 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
   }
 
-  // ---------- Holiday decorations: only Dec 1 - Jan 7
+  // ---------- Holiday decorations: Dec 1 - Jan 6 (gone from Jan 7)
   (function () {
-    var d = new Date(), m = d.getMonth(), day = d.getDate();
-    var season = m === 11 || (m === 0 && day <= 7);
-    if (!season) body.classList.add('holiday-off');
+    var now = new Date(), m = now.getMonth(), day = now.getDate();
+    var season = m === 11 || (m === 0 && day < 7);
+    if (!season) { body.classList.add('holiday-off'); return; }
+
+    // Countdown: to Christmas, then to New Year, then "Happy New Year"
+    var box = document.getElementById('countdown');
+    var title = document.getElementById('hb-title');
+    var label = document.getElementById('cd-label');
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var t = new Date(), y = t.getFullYear(), target, text;
+      if (t.getMonth() === 0) {                       // Jan 1 - 6
+        if (title) title.textContent = 'Happy New Year ' + y + '!';
+        if (box) box.hidden = true;
+        return;
+      }
+      var xmas = new Date(y, 11, 25), nye = new Date(y + 1, 0, 1);
+      if (t < xmas) { target = xmas; text = 'Christmas in'; if (title) title.textContent = 'Merry Christmas & Happy New Year'; }
+      else {
+        target = nye; text = 'New Year in';
+        if (title) title.textContent = (t.getDate() <= 26 ? 'Merry Christmas!' : 'Happy New Year ' + (y + 1) + ' is almost here!');
+      }
+      var ms = target - t, sec = Math.floor(ms / 1000);
+      if (!box) return;
+      box.hidden = false;
+      label.textContent = text;
+      document.getElementById('cd-d').textContent = Math.floor(sec / 86400);
+      document.getElementById('cd-h').textContent = pad(Math.floor(sec % 86400 / 3600));
+      document.getElementById('cd-m').textContent = pad(Math.floor(sec % 3600 / 60));
+      document.getElementById('cd-s').textContent = pad(sec % 60);
+    }
+    if (box || title) { tick(); setInterval(tick, 1000); }
+
+    // Gentle snowfall over the top photo
+    var cv = document.getElementById('snowfall');
+    if (!cv || !cv.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      W = cv.offsetWidth; H = cv.offsetHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var want = Math.round(W * H / 9000);
+      while (flakes.length < want) flakes.push(make(true));
+      flakes.length = Math.min(flakes.length, want);
+    }
+    function make(anyY) {
+      return { x: Math.random() * W, y: anyY ? Math.random() * H : -5, r: 1 + Math.random() * 2.6,
+               s: 0.3 + Math.random() * 0.9, w: Math.random() * Math.PI * 2, o: 0.5 + Math.random() * 0.5 };
+    }
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
+    function frame() {
+      if (visible && !document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.s; f.w += 0.01; f.x += Math.sin(f.w) * 0.4;
+          if (f.y > H + 5) flakes[i] = make(false);
+          ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    size(); window.addEventListener('resize', size); requestAnimationFrame(frame);
   })();
 
   // ---------- Footer year
