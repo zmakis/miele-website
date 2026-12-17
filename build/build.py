@@ -7,7 +7,7 @@ from data import TOWNS, SERVICES, FAQ, DIY_BRANDS, DIY_PARTS, town_report, regio
 OUT = os.path.join(HERE, "..", "public")
 DOMAIN = "https://www.mielesatelliteantenna.com"
 TODAY = date.today().isoformat()
-VER = "8"
+VER = "9"
 # Christmas hat, lights, snow and countdown on the home page. Shown Dec 1 - Jan 6 only (see site.js).
 HOLIDAY = True
 PHONE = "905-684-1900"
@@ -89,10 +89,13 @@ def header(home=False):
 </div></div>
 <header class="site-header">
   <div class="container header-inner">
+    <div class="brand-wrap">
     <a class="brand" href="{'#home' if home else '/'}" aria-label="Miele Satellite Antenna - home">
       <span class="brand-logo"><img src="/images/logo-icon.png" alt="" width="52" height="40">{hat}</span>
       <span class="brand-name">Miele<small>satellite antenna</small></span>
     </a>
+    <a class="tvguide-link" href="{TV_GUIDE}" target="_blank" rel="noopener">&#128250; TV guide &middot; what&#39;s on tonight</a>
+    </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>

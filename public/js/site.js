@@ -12,6 +12,11 @@
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = body.classList.toggle('nav-open');
+      if (open) {
+        // drop the menu just below the header, wherever the header is on screen
+        var hdr = document.querySelector('.site-header');
+        if (hdr) nav.style.top = Math.max(0, hdr.getBoundingClientRect().bottom) + 'px';
+      }
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });

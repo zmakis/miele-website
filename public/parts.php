@@ -26,8 +26,8 @@ sort($cats);
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-180x180.png">
   <link rel="manifest" href="/assets/manifest.json">
   <link rel="preload" href="/fonts/opensans.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=8">
-  <link rel="stylesheet" href="/css/shop.css?v=8">
+  <link rel="stylesheet" href="/css/site.css?v=9">
+  <link rel="stylesheet" href="/css/shop.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,10 +37,13 @@ sort($cats);
 </div></div>
 <header class="site-header">
   <div class="container header-inner">
+    <div class="brand-wrap">
     <a class="brand" href="/" aria-label="Miele Satellite Antenna - home">
       <span class="brand-logo"><img src="/images/logo-icon.png" alt="" width="52" height="40"></span>
       <span class="brand-name">Miele<small>satellite antenna</small></span>
     </a>
+    <a class="tvguide-link" href="https://www.ontvtonight.com/ca/guide/listings/StCatharinesNight.html" target="_blank" rel="noopener">&#128250; TV guide &middot; what&#39;s on tonight</a>
+    </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
@@ -174,7 +177,7 @@ sort($cats);
   <a class="btn outline" href="/#quote">Free quote</a>
 </div>
 
-<script src="/js/shop.js?v=8"></script>
-<script src="/js/site.js?v=8"></script>
+<script src="/js/shop.js?v=9"></script>
+<script src="/js/site.js?v=9"></script>
 </body>
 </html>
