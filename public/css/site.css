@@ -428,3 +428,36 @@ body { padding-bottom: 72px; }
   .hero .container { padding-top: 270px; }
   .hero-logo { display: none; }
 }
+
+/* Graph-paper background: warm thick old paper, faint math-grid squares,
+   fibres and toasted colour only toward the side and bottom edges */
+:root { --paper: #faf6ec; --bg-soft: #f2ede0; }
+body {
+  background-color: var(--paper);
+  background-image:
+    url("../images/paper-grain.svg"),
+    linear-gradient(rgba(80,102,179,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,102,179,.10) 1px, transparent 1px),
+    linear-gradient(rgba(80,102,179,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80,102,179,.05) 1px, transparent 1px);
+  background-size: 240px 240px, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+/* left + right edges: warm tone plus fibres */
+body::before {
+  inset: 0;
+  background:
+    url("../images/paper-edge-v.svg") left top / 90px 500px repeat-y,
+    linear-gradient(90deg, rgba(150,120,70,.18), rgba(150,120,70,0) 8%, rgba(150,120,70,0) 92%, rgba(150,120,70,.18));
+}
+body::after {
+  inset: 0;
+  background:
+    url("../images/paper-edge-v-r.svg") right top / 90px 500px repeat-y,
+    url("../images/paper-edge-h.svg") left bottom / 500px 90px repeat-x,
+    linear-gradient(0deg, rgba(150,120,70,.18), rgba(150,120,70,0) 13%);
+  transform: none;
+}
+.section.soft { background: rgba(232,224,204,.35); }
+.starlink { background: transparent; }
+.site-header, .main-nav, .action-bar { background: #fdfaf2; }
